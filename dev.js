@@ -151,7 +151,12 @@ const P = {
   bed3: () => wrap(`<rect x="60" y="70" width="160" height="56" rx="8" fill="#ECEAF6"/><path d="M60 126v14M220 126v14"/>`+head(96,90,11)+`<path d="M260 40a18 18 0 1 0 18 20 15 15 0 0 1-18-20z" fill="${YEL}"/>`+no(170,40)+T(170,24,'no bottle in cot',{s:10}), 'Awake but sleepy in the cot, no bottle'),
 };
 
-const thumb = id => (P[id] ? P[id]() : '').replace(/class="dv-an"[^>]*style="[^"]*"/g,'');
+// Realistic photos (generated in ChatGPT, checked 28.11.2026). Missing ids fall back to the drawings.
+const PHOTOS = new Set(['book1', 'book2', 'book3', 'course1', 'course2', 'course3', 'cruise1', 'cruise2', 'cruise3', 'cruiseH', 'cup1', 'cup2', 'fin1', 'fin2', 'fin3', 'fin4', 'finNo', 'floor1', 'floor2', 'floor3', 'hw1', 'hw2', 'hw3', 'peek1', 'push1', 'push3', 'roll1', 'roll2', 'roll3', 'spoon1', 'spoon2', 'squat1', 'squat2', 'squat3', 'stand1', 'stand2', 'stand3']);
+const OVER = { fin2:[['ok',93,8]], finNo:[['no',93,8]], cup1:[['ok',33,22],['no',58,22]] };
+const photo = (id, cls='') => `<div class="dv-ph ${cls}"><img src="img/dev/${id}.jpg" loading="lazy" alt="">${(OVER[id]||[]).map(([k,x,y])=>`<span class="dv-badge ${k}" style="left:${x}%;top:${y}%">${k==='ok'?'✓':'✕'}</span>`).join('')}</div>`;
+const stepPic = id => PHOTOS.has(id) ? photo(id) : (P[id] ? P[id]() : '');
+const thumb = id => PHOTOS.has(id) ? `<img class="dv-thimg" src="img/dev/${id}.jpg" loading="lazy" alt="">` : (P[id] ? P[id]() : '').replace(/class="dv-an"[^>]*style="[^"]*"/g,'');
 
 // ── videos (checked 28.11.2026) ───────────────────────────────
 const V = (id,t,src,len) => ({u:'https://www.youtube.com/watch?v='+id, t, src, len});
@@ -509,9 +514,9 @@ function renderEx(){
     <div class="dv-ex-t">${e.t}${tags(e)}</div>
     <div class="dv-ex-ru">${e.ru} · ${e.min}</div>
     ${e.note ? `<div class="dv-note blue">${bi(e.note[0],e.note[1])}</div>` : ''}
-    ${steps.map((s,i)=>`<div class="dv-step"><div class="sp">${P[s[0]] ? P[s[0]]() : ''}</div><div class="st"><span class="n">${i+1}</span><span>${bi(s[1],s[2])}</span></div></div>`).join('')}
+    ${steps.map((s,i)=>`<div class="dv-step"><div class="sp">${stepPic(s[0])}</div><div class="st"><span class="n">${i+1}</span><span>${bi(s[1],s[2])}</span></div></div>`).join('')}
     ${e.plan ? `<div class="dv-note amber"><b>From puree to pieces · От пюре к кусочкам</b>${e.plan.map(p=>`<div style="margin-top:4px">${bi(p[0],p[1])}</div>`).join('')}</div>` : ''}
-    ${e.harder ? `<div class="dv-step harder"><div class="sp">${P[e.harder[0]]()}</div><div class="st"><span class="n">+</span><span>${bi(e.harder[1],e.harder[2])}</span></div></div>` : ''}
+    ${e.harder ? `<div class="dv-step harder"><div class="sp">${stepPic(e.harder[0])}</div><div class="st"><span class="n">+</span><span>${bi(e.harder[1],e.harder[2])}</span></div></div>` : ''}
     <div class="dv-say"><div class="sh">SAY · ГОВОРИТЕ</div>
       ${e.say.map(p=>`<div class="ph">“${p[0]}”<span class="dv-ru">${p[1]}</span></div>`).join('')}
       ${rw.length ? `<div class="rw"><span class="rwh">Russian words · русские слова</span>${rw.map(w=>`<b>${w[0]}</b><span>${w[1]} — ${w[2]}</span>`).join('')}</div>` : ''}
