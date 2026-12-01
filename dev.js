@@ -152,8 +152,8 @@ const P = {
 };
 
 // Realistic photos (generated in ChatGPT, checked 28.11.2026). Missing ids fall back to the drawings.
-const PHOTOS = new Set(['book1', 'book2', 'book3', 'course1', 'course2', 'course3', 'cruise1', 'cruise2', 'cruise3', 'cruiseH', 'cup1', 'cup2', 'fin1', 'fin2', 'fin3', 'fin4', 'finNo', 'floor1', 'floor2', 'floor3', 'hw1', 'hw2', 'hw3', 'peek1', 'push1', 'push3', 'roll1', 'roll2', 'roll3', 'spoon1', 'spoon2', 'squat1', 'squat2', 'squat3', 'stand1', 'stand2', 'stand3']);
-const OVER = { fin2:[['ok',93,8]], finNo:[['no',93,8]], cup1:[['ok',33,22],['no',58,22]] };
+const PHOTOS = new Set(['bang1', 'bang2', 'bath1', 'bath3', 'bed1', 'bed2', 'bed3', 'book1', 'book2', 'book3', 'box1', 'box2', 'box3', 'bucket1', 'bucket2', 'button1', 'button2', 'calm2', 'copy1', 'copy2', 'course1', 'course2', 'course3', 'cruise1', 'cruise2', 'cruise3', 'cruiseH', 'cup1', 'cup2', 'cups1', 'cups2', 'fin1', 'fin2', 'fin3', 'fin4', 'finNo', 'floor1', 'floor2', 'floor3', 'give1', 'give2', 'give3', 'hide1', 'hide2', 'hide3', 'hw1', 'hw2', 'hw3', 'mirror1', 'mirror2', 'peek1', 'peek2', 'peek3', 'push1', 'push3', 'roll1', 'roll2', 'roll3', 'song1', 'song2', 'song3', 'spoon1', 'spoon2', 'squat1', 'squat2', 'squat3', 'stand1', 'stand2', 'stand3', 'theme', 'towel1', 'towel2', 'walk1', 'walk2']);
+const OVER = { fin2:[['ok',93,8]], finNo:[['no',93,8]], cup1:[['ok',33,22],['no',58,22]], box2:[['ok',22,30],['ok',53,12],['no',84,33]] };
 const photo = (id, cls='') => `<div class="dv-ph ${cls}"><img src="img/dev/${id}.jpg" loading="lazy" alt="">${(OVER[id]||[]).map(([k,x,y])=>`<span class="dv-badge ${k}" style="left:${x}%;top:${y}%">${k==='ok'?'✓':'✕'}</span>`).join('')}</div>`;
 const stepPic = id => PHOTOS.has(id) ? photo(id) : (P[id] ? P[id]() : '');
 const thumb = id => PHOTOS.has(id) ? `<img class="dv-thimg" src="img/dev/${id}.jpg" loading="lazy" alt="">` : (P[id] ? P[id]() : '').replace(/class="dv-an"[^>]*style="[^"]*"/g,'');
