@@ -456,7 +456,7 @@ input:checked + .tog-tr::after{transform:translateX(22px)}
 .tod-edit-pane{grid-column:1/-1;margin-top:8px;padding-top:8px;border-top:.5px solid rgba(0,0,0,.08)}
 
 /* ── STATS TAB ── */
-body[data-view="stats"]{background:linear-gradient(180deg,#E8EFF7 0%,#F2F6FA 55%,#FFF 100%)}
+body[data-view="tempstats"],body[data-view="stats"]{background:linear-gradient(180deg,#E8EFF7 0%,#F2F6FA 55%,#FFF 100%)}
 body[data-view="stats"] .topbar,
 body[data-view="health"] .topbar{background:rgba(255,255,255,.88);backdrop-filter:blur(10px);border-bottom:.5px solid rgba(0,0,0,.06)}
 body[data-view="health"]{background:linear-gradient(180deg,#E8F2EC 0%,#F2F8F4 55%,#FFF 100%)}
@@ -477,7 +477,68 @@ body[data-view="health"]{background:linear-gradient(180deg,#E8F2EC 0%,#F2F8F4 55
 .st-verdict .vr{font-size:11px;font-weight:600;color:#98a2ad}
 .st-tnote{font-size:12px;line-height:1.6;color:#5a6778;margin-top:8px}
 .st-tnote b{color:#1a1d24}
-.st-tnote i{display:inline-block;width:3px;height:9px;border-radius:2px;margin-right:6px}
+.tt-cap{font-size:11.5px;font-weight:600;color:#5a6778;margin:12px 0 6px}
+.tt-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
+.tt-wd{font-size:10px;font-weight:600;color:#7d8894;text-align:center}
+.tt{font-family:inherit;border:2px solid transparent;border-radius:11px;padding:6px 0 4px;min-height:60px;display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer}
+.tt small{font-size:10px;letter-spacing:-.2px;font-weight:600;color:#5a6778;white-space:nowrap}
+.tt b{font-size:14.5px;font-weight:800;line-height:1.15}
+.tt em{font-style:normal;font-size:10.5px;font-weight:700;color:#5E429A;min-height:13px;white-space:nowrap}
+.tt.tv-high{background:#FBDADA;color:#A3212A}
+.tt.on{border-color:#1a1d24}
+.tt-no{background:#F4F6F8;color:#a5aeb8;cursor:default}
+.tl-last{display:flex;align-items:center;gap:8px;font-size:17px}
+.tl-last small{font-size:12.5px;font-weight:600;color:#5a6778}
+.td-head{font-size:16px;font-weight:800;margin:18px 0 6px;padding-top:14px;border-top:1px solid rgba(0,0,0,.07)}
+.td-head small{font-size:12px;font-weight:600;color:#5a6778;margin-left:8px}
+.td-name{font-size:13px;font-weight:800;margin:8px 0 4px}
+.c-lev{color:#1A4A60}.c-mark{color:#2E5A41}
+.td-doses{margin-top:8px}
+.td-dose{display:flex;align-items:center;gap:9px;padding:7px 0;font-size:13px;border-bottom:1px solid rgba(0,0,0,.05)}
+.td-dose:last-child{border-bottom:0}
+.td-dose i{flex:none;width:20px;height:20px;border-radius:50%;background:#7B5BB5;color:#fff;font-style:normal;font-size:11px;font-weight:800;display:grid;place-items:center}
+.td-dose span:not(.temp-num){flex:1;color:#3d4754}
+.td-dose u{text-decoration:none;font-weight:700;white-space:nowrap}
+.td-note{font-size:12.5px;color:#3d4754;padding:4px 0}
+.td-note b{margin-right:6px}
+.ts-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.ts-top .back-btn{margin:0}
+.ts-title{font-size:17px;font-weight:800}
+.ts-opts{display:grid;grid-template-columns:1.75fr 1fr;gap:8px;margin-bottom:10px}
+.ts-opts .prof-period{margin:0}
+.ts-opts button{padding-left:4px;padding-right:4px;white-space:nowrap}
+.tt2{padding:5px 3px 4px;background:#F4F6F8;gap:3px}
+.tt2 b{width:100%;border-radius:7px;font-size:13px;padding:2px 0;text-align:center}
+.tt2 b.no{color:#a5aeb8}
+.td-line{display:flex;align-items:center;gap:8px;margin-top:8px}
+.td-line .td-name{margin:0;font-size:15px}
+.td-line small{font-size:12px;font-weight:600;color:#5a6778;margin-left:auto}
+.td-line .temp-num{font-size:12.5px}
+.td-pair svg{margin-top:0!important;display:block}
+.jr2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.jr2 .jr{grid-template-columns:38px 1fr 32px;gap:6px;font-size:12.5px}
+.jr2 .jr b{font-size:13.5px}
+.jr2 .jr-med,.jr2 .jr-note{margin-left:0;font-size:11.5px;padding:4px 7px}
+.jr-day{margin-bottom:10px}
+.jr-day summary{display:flex;justify-content:space-between;align-items:center;gap:8px;cursor:pointer;list-style:none;font-size:15px;min-height:30px}
+.jr-day summary::-webkit-details-marker{display:none}
+.jr-day summary span{font-size:12.5px;font-weight:600;color:#5a6778}
+.jr-day summary>span::after{content:'▾';margin-left:8px;font-size:14px}
+.jr-day[open] summary{margin-bottom:8px}
+.jr-day[open] summary>span::after{content:'▴'}
+.jr-day summary span .c-lev,.jr-day summary span .c-mark{font-weight:800}
+.jr-day summary .c-lev{color:#1A4A60}.jr-day summary .c-mark{color:#2E5A41}
+.jr{display:grid;grid-template-columns:42px 1fr 38px;gap:9px;align-items:center;font-size:13.5px;font-weight:600;padding:3.5px 0;color:#3d4754}
+.jr b{text-align:right;font-size:14.5px;color:#1a1d24}
+.jr-bar{height:12px;border-radius:6px;background:#F1F4F6;position:relative}
+.jr-bar i{position:absolute;left:0;top:0;bottom:0;border-radius:6px}
+.jr-bar u{position:absolute;top:-2px;bottom:-2px;width:1px;background:#8d98a3}
+.jr-med,.jr-note{margin:1px 0 5px 51px;font-size:12.5px;font-weight:700;color:#5E429A;background:#F1ECFA;border-radius:8px;padding:5px 9px}
+.jr-note{color:#3d4754;background:#F4F6F8;font-weight:600}
+.td-all{margin-top:8px}
+.td-all summary{font-size:13px;font-weight:700;color:var(--lev);padding:9px 0;cursor:pointer}
+.td-list{display:grid;grid-template-columns:1fr 1fr;gap:6px 18px}
+.td-row{display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:600;color:#3d4754}
 .st-card svg{display:block;width:100%;height:auto;margin-top:10px}
 .st-sect{font-size:12px;font-weight:800;color:#1A3550;text-transform:uppercase;letter-spacing:.08em;margin:16px 4px 8px;display:flex;gap:6px;align-items:center}
 .st-sect .vr{text-transform:none;letter-spacing:0;font-size:11px;font-weight:600;color:#98a2ad}
@@ -926,8 +987,9 @@ body[data-view="home"]{background:linear-gradient(180deg,#E0F2F7 0%,#F0FAFD 60%,
 body[data-view="history"]{background:linear-gradient(180deg,#EEF2F8 0%,#F6F8FC 60%,#FFFFFF 100%)}
 body[data-view="meds"]{background:linear-gradient(180deg,#FDF2F4 0%,#FBF6F7 60%,#FFFFFF 100%)}
 body[data-view="sleep"]{background:linear-gradient(180deg,#F0EDFA 0%,#F7F4FC 60%,#FFFFFF 100%)}
-body[data-view="home"] .topbar{display:none}
+body[data-view="home"] .topbar,body[data-view="tempstats"] .topbar{display:none}
 body[data-view="home"] .main{padding-top:calc(14px + var(--safe-top))}
+body[data-view="tempstats"] .main{padding-top:calc(8px + var(--safe-top))}
 body[data-view="history"] .topbar,
 body[data-view="meds"] .topbar,
 body[data-view="sleep"] .topbar{background:rgba(255,255,255,.88);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:.5px solid rgba(0,0,0,.06)}
@@ -1017,7 +1079,10 @@ body[data-view="sleep"] .topbar{background:rgba(255,255,255,.88);backdrop-filter
 
 /* ── TEMPERATURE ── */
 .wbar.wb-temp{background:linear-gradient(135deg,#E0675C 0%,#B83A3A 100%);box-shadow:0 6px 16px rgba(200,69,59,.22)}
-.wbar.wb-temp .wb-ar{color:#B83A3A}
+.wb-pair{display:flex;gap:10px;margin-bottom:12px}
+.wb-pair .wbar{flex:1 1 0;min-width:0;width:auto;margin:0;padding-left:12px;padding-right:10px;gap:10px}
+.wbar.wb-tchart{background:#fff;color:#A3403A;box-shadow:inset 0 0 0 1.5px #C9635A}
+.wbar.wb-tchart .wb-ic{background:#FCE4E1;color:#A3403A}
 .temp-step{display:grid;grid-template-columns:64px 1fr 64px;gap:10px;align-items:stretch}
 .temp-step button{font-family:inherit;font-size:28px;font-weight:600;border-radius:var(--r);border:.5px solid var(--bmd);background:var(--bg);color:var(--text);cursor:pointer;touch-action:manipulation;min-height:64px}
 .temp-step button:active{transform:scale(.97)}
@@ -1202,12 +1267,17 @@ body[data-view="sleep"] .topbar{background:rgba(255,255,255,.88);backdrop-filter
     </div>
     <div class="home-date" id="home-date" style="display:none">—</div>
     <div class="dual" id="dual-summary"><div class="loading">Загрузка... / Loading...</div></div>
-    <div class="nanny-only">
-      <button class="wbar wb-temp" onclick="goView('temp')">
+    <div class="wb-pair">
+      <button class="wbar wb-temp nanny-only" onclick="goView('temp')">
         <div class="wb-ic"><svg class="icn icn-lg"><use href="#i-temp"/></svg></div>
         <div class="wb-tx"><b>Temperature</b><small>Температура</small></div>
-        <div class="wb-ar"><svg class="icn icn-sm"><use href="#i-arr"/></svg></div>
       </button>
+      <button class="wbar wb-tchart" onclick="goView('tempstats')">
+        <div class="wb-ic"><svg class="icn icn-lg"><use href="#i-chart"/></svg></div>
+        <div class="wb-tx"><b>T° chart</b><small>График</small></div>
+      </button>
+    </div>
+    <div class="nanny-only">
       <button class="wbar wb-sleep" onclick="goView('sleep')">
         <div class="wb-ic"><svg class="icn icn-lg"><use href="#i-moon"/></svg></div>
         <div class="wb-tx"><b>Sleep tracking</b><small>Сон</small></div>
@@ -1696,6 +1766,27 @@ body[data-view="sleep"] .topbar{background:rgba(255,255,255,.88);backdrop-filter
     <div id="stats-content"><div class="loading">Загрузка... / Loading...</div></div>
   </section>
 
+  <!-- ═══ TEMPERATURE STATS / СТАТИСТИКА ТЕМПЕРАТУРЫ ═══ -->
+  <section class="tab-pane" data-view="tempstats" id="pane-tempstats">
+    <div class="ts-top"><button class="back-btn" onclick="goHome()">← Back / Назад</button><div class="ts-title">Temperature</div></div>
+    <div class="child-tabs inline-tabs">
+      <button class="ctab lev" id="ts-lev" onclick="setTempStats('child','lev')">
+        <span class="ctab-main">Lev</span><span class="ctab-sub">Лев</span>
+      </button>
+      <button class="ctab mark" id="ts-mark" onclick="setTempStats('child','mark')">
+        <span class="ctab-main">Mark</span><span class="ctab-sub">Марк</span>
+      </button>
+      <button class="ctab " id="ts-both" onclick="setTempStats('child','both')">
+        <span class="ctab-main">Both</span><span class="ctab-sub">Оба</span>
+      </button>
+    </div>
+    <div class="ts-opts">
+      <div class="prof-period"><button id="ts-days" onclick="setTempStats('view','days')">Days · дни</button><button id="ts-log" onclick="setTempStats('view','log')">Log · журнал</button></div>
+      <div class="prof-period"><button id="ts-7" onclick="setTempStats('period',7)">7 дн</button><button id="ts-30" onclick="setTempStats('period',30)">30 дн</button></div>
+    </div>
+    <div id="temp-stat"></div>
+  </section>
+
   <!-- ═══ HEALTH / МЕДКАРТА ═══ -->
   <section class="tab-pane" data-view="health" id="pane-health">
     <div class="child-tabs inline-tabs">
@@ -2072,6 +2163,7 @@ function goView(v){
   if (v==='home') renderHome();
   if (v==='history') renderHistory();
   if (v==='stats') renderStats();
+  if (v==='tempstats') renderTempStats();
   if (v==='health') renderHealth();
   if (v==='dev' && window.renderDev) renderDev();
 }
@@ -4885,7 +4977,7 @@ function subscribeRealtime(){
   db.channel('temp-changes').on('postgres_changes', { event:'*', schema:'public', table:T_TEMP }, () => {
     if (view==='home') renderHome();
     else if (view==='temp' && viewStep==='form') renderTempList();
-    else if (view==='stats') renderStats();
+    else if (view==='tempstats') renderTempStats();
     else if (view==='history') renderHistory();
   }).subscribe();
 }
@@ -5081,15 +5173,14 @@ function splitSleep(rows){
 
 async function fetchStatsData(startISO,endISO){
   const sleepStart=(()=>{const d=new Date(startISO+'T12:00:00');d.setDate(d.getDate()-1);return dateISO(d);})();
-  const [F,S,WA,SL,WT,TE]=await Promise.all([
+  const [F,S,WA,SL,WT]=await Promise.all([
     db.from(T_FORMULA).select('*').gte('date',startISO).lte('date',endISO),
     db.from(T_SOLIDS ).select('*').gte('date',startISO).lte('date',endISO),
     db.from(T_WATER  ).select('*').gte('date',startISO).lte('date',endISO),
     db.from(T_SLEEP  ).select('*').gte('date',sleepStart).lte('date',endISO),
     db.from(T_WEIGHT ).select('*').lte('date',endISO).order('date',{ascending:true}).order('time',{ascending:true}),
-    db.from(T_TEMP   ).select('*').gte('date',startISO).lte('date',endISO).order('date',{ascending:true}).order('time',{ascending:true}),
   ]);
-  return {TE:TE.data||[],TEerr:!!TE.error,F:F.data||[],S:S.data||[],WA:WA.data||[],SL:SL.data||[],WT:WT.data||[]};
+  return {F:F.data||[],S:S.data||[],WA:WA.data||[],SL:SL.data||[],WT:WT.data||[]};
 }
 
 function childSeries(D, c, dates){
@@ -5106,9 +5197,7 @@ function childSeries(D, c, dates){
     return {n:rows.length, cons: cons[cons.length-1]||''};
   });
   const wt = WT.map(w=>({d:w.date,v:parseFloat(w.weight_kg)})).filter(p=>!isNaN(p.v));
-  const temp = D.TE.filter(e=>e.child===c).map(e=>({t:+new Date(e.date+'T'+String(e.time).slice(0,5)), v:Number(e.temp_c),
-    med:e.medicine, dose:e.med_dose, medT:e.med_at?+new Date(e.med_at):null})).sort((a,b)=>a.t-b.t);
-  return {ml,tsp,wml,nights,naps,stool,wt,temp,F,S,SL};
+  return {ml,tsp,wml,nights,naps,stool,wt,F,S,SL};
 }
 
 function avgNz(a){ const nz=a.filter(v=>v>0); return nz.length? nz.reduce((s,v)=>s+v,0)/nz.length : 0; }
@@ -5155,95 +5244,167 @@ function buildInsights(name, cs){
   return out;
 }
 
-// ── temperature: every measurement on a true time axis, with the 37 and 38 limits
+// ── temperature: a tile per day with its highest value; a tap opens that day hour by hour
 const TEMP_DOT = {ok:'#3BA968', warm:'#E8A020', high:'#C8353B', low:'#4A88B8'};
-function svgTemp(lines, dates, H){
-  // lines: [{pts:[{t,v,medT}], color, byLevel}]
-  const W=347,padL=28,padR=10,padT=16,padB=18, ih=H-padT-padB, iw=W-padL-padR;
-  const t0=+new Date(dates[0]+'T00:00'), endD=new Date(dates[dates.length-1]+'T00:00');
-  endD.setDate(endD.getDate()+1);
-  const t1=+endD;
-  const all=lines.flatMap(l=>l.pts.map(p=>p.v));
-  const lo=Math.min(36, Math.min(...all)-0.2), hi=Math.max(39, Math.max(...all)+0.3);
-  const x=t=>padL+Math.min(1,Math.max(0,(t-t0)/(t1-t0)))*iw, y=v=>padT+ih-(v-lo)/(hi-lo)*ih;
+const TEMP_MED_CH = {nurofen:'N', paracetamol:'P', cefekon:'C'};
+let tempStat = null;      // {sets:[{name,cls,pts}], dates, day}
+let tempStatDay = null;   // day picked by hand, kept while switching child and period
+const tempPtsOn = (pts,d)=>pts.filter(p=>dateISO(new Date(p.t))===d);
+const tempDosesOn = (pts,d)=>pts.filter(p=>p.medT && dateISO(new Date(p.medT))===d).sort((a,b)=>a.medT-b.medT);
+
+function tempTiles(set, dates, day){
+  // a month is laid out as a calendar, Monday first
+  const pad = dates.length>7 ? (new Date(dates[0]+'T12:00').getDay()+6)%7 : 0;
+  const wd = dates.length>7 ? ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(w=>`<span class="tt-wd">${w}</span>`).join('') : '';
+  return `<div class="tt-grid">${wd}${'<span></span>'.repeat(pad)}${dates.map(d=>{
+    const pts=tempPtsOn(set.pts,d), doses=tempDosesOn(set.pts,d).length;
+    const max=pts.length?Math.max(...pts.map(p=>p.v)):null;
+    const cap=dates.length>7?String(+d.slice(8)):`${wdShort(d)} ${+d.slice(8)}`;
+    return `<button class="tt ${max===null?'tt-no':'tv-'+tempLevel(max)}${d===day?' on':''}" ${max===null&&!doses?'disabled':''} onclick="pickTempDay('${d}')">
+      <small>${cap}</small><b>${max===null?'–':fmtTemp(max)}</b><em>${doses?'💊'+doses:''}</em></button>`;
+  }).join('')}</div>`;
+}
+
+function svgTempDay(pts, doses, day, H=214){
+  const W=347,padL=26,padR=10,padT=18,padB=42, ih=H-padT-padB, iw=W-padL-padR;
+  const t0=+new Date(day+'T00:00');
+  const all=pts.map(p=>p.v), lo=Math.min(36, Math.min(...all)-0.3), hi=Math.max(38.6, Math.max(...all)+0.4);
+  const x=t=>padL+Math.min(1,Math.max(0,(t-t0)/86400000))*iw, y=v=>padT+ih-(v-lo)/(hi-lo)*ih;
   const band=(a,b,c)=>`<rect x="${padL}" y="${y(b).toFixed(1)}" width="${iw}" height="${(y(a)-y(b)).toFixed(1)}" fill="${c}"/>`;
-  let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Temperature / Температура">`;
+  let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Temperature by hour / Температура по часам">`;
   s+=band(lo,37,'#EFF8F1')+band(37,38,'#FEF7E8')+band(38,hi,'#FDEEEE');
-  [[37,'#C77700'],[38,'#C8353B']].forEach(([v,c])=>{
-    s+=`<line x1="${padL}" x2="${W-padR}" y1="${y(v)}" y2="${y(v)}" stroke="${c}" stroke-width="1" stroke-dasharray="3 3" opacity=".6"/>`;
-    s+=`<text x="${padL-5}" y="${y(v)+3.5}" font-size="10" font-weight="700" fill="${c}" text-anchor="end">${v}</text>`;
-  });
-  // x labels
-  const lab=(px,tx)=>`<text x="${px.toFixed(1)}" y="${H-3}" font-size="9.5" font-weight="600" fill="#98a2ad" text-anchor="middle">${tx}</text>`;
-  if (dates.length===1) [0,6,12,18].forEach(h=>{ s+=lab(padL+h/24*iw+(h?0:10), String(h).padStart(2,'0')+':00'); });
-  else {
-    const slot=iw/dates.length, step=dates.length<=7?1:5;
-    dates.forEach((d,i)=>{
-      if (dates.length<=7 && i) s+=`<line x1="${padL+i*slot}" x2="${padL+i*slot}" y1="${padT}" y2="${padT+ih}" stroke="#000" opacity=".05"/>`;
-      if ((dates.length-1-i)%step===0) s+=lab(padL+(i+.5)*slot, dates.length<=7?wdShort(d):String(+d.slice(8)));
-    });
+  for (let h=0;h<=24;h+=3){
+    const gx=(padL+h/24*iw).toFixed(1);
+    s+=`<line x1="${gx}" x2="${gx}" y1="${padT}" y2="${padT+ih}" stroke="#000" opacity=".06"/>`;
+    s+=`<text x="${gx}" y="${H-28}" font-size="10" font-weight="600" fill="#7d8894" text-anchor="middle">${String(h).padStart(2,'0')}</text>`;
   }
-  const nums=[];   // where numbers already stand
-  lines.forEach(l=>{
-    if (!l.pts.length) return;
-    // no line across gaps longer than 36 h: nothing was measured there
-    let seg=[]; const segs=[];
-    l.pts.forEach((p,i)=>{ if (i && p.t-l.pts[i-1].t>36*3600000){ segs.push(seg); seg=[]; } seg.push(p); });
-    segs.push(seg);
-    segs.filter(g=>g.length>1).forEach(g=>{
-      s+=`<polyline points="${g.map(p=>x(p.t).toFixed(1)+','+y(p.v).toFixed(1)).join(' ')}" fill="none" stroke="${l.color}" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>`;
-    });
-    l.pts.forEach(p=>{
-      if (p.medT){ const mx=x(p.medT).toFixed(1);
-        s+=`<line x1="${mx}" x2="${mx}" y1="${padT+ih-9}" y2="${padT+ih}" stroke="${l.byLevel?'#7B5BB5':l.color}" stroke-width="3" stroke-linecap="round"/>`; }
-      s+=`<circle cx="${x(p.t).toFixed(1)}" cy="${y(p.v).toFixed(1)}" r="${dates.length>7?3:4}" fill="${l.byLevel?TEMP_DOT[tempLevel(p.v)]:l.color}" stroke="#fff" stroke-width="1.2"/>`;
-    });
-    // numbers: the highest and the last one
-    const last=l.pts[l.pts.length-1], max=l.pts.reduce((m,p)=>p.v>=m.v?p:m);
-    const num=(p,below)=>{ const px=Math.min(W-padR-10,Math.max(padL+10,x(p.t)));
-      return `<text x="${px.toFixed(1)}" y="${(y(p.v)+(below?15:-8)).toFixed(1)}" font-size="11" font-weight="800" fill="${l.byLevel?'#1a1d24':l.color}" text-anchor="middle">${fmtTemp(p.v)}</text>`; };
-    const near=nums.some(n=>Math.abs(n.x-x(max.t))<28 && Math.abs(n.y-y(max.v))<14);
-    nums.push({x:x(max.t), y:y(max.v)});
-    s+=num(max,near);
-    // with two children the last values are in the tiles above the chart
-    if (last!==max && lines.length===1) s+=num(last, y(last.v)+15<padT+ih-10);
+  [[37,'#B86E00'],[38,'#C8353B']].forEach(([v,c])=>{
+    s+=`<line x1="${padL}" x2="${W-padR}" y1="${y(v)}" y2="${y(v)}" stroke="${c}" stroke-width="1" stroke-dasharray="3 3" opacity=".6"/>`;
+    s+=`<text x="${padL-5}" y="${y(v)+3.5}" font-size="11" font-weight="700" fill="${c}" text-anchor="end">${v}</text>`;
+  });
+  doses.forEach(p=>{ const mx=x(p.medT).toFixed(1);
+    s+=`<line x1="${mx}" x2="${mx}" y1="${padT}" y2="${H-22}" stroke="#7B5BB5" stroke-width="1.2" stroke-dasharray="2 3" opacity=".7"/>
+      <circle cx="${mx}" cy="${H-11}" r="9" fill="#7B5BB5"/><text x="${mx}" y="${H-7}" font-size="11" font-weight="800" fill="#fff" text-anchor="middle">${TEMP_MED_CH[p.med]||'•'}</text>`; });
+  if (pts.length>1) s+=`<polyline points="${pts.map(p=>x(p.t).toFixed(1)+','+y(p.v).toFixed(1)).join(' ')}" fill="none" stroke="#9aa5b0" stroke-width="1.6" stroke-linejoin="round"/>`;
+  pts.forEach(p=>{ s+=`<circle cx="${x(p.t).toFixed(1)}" cy="${y(p.v).toFixed(1)}" r="4" fill="${TEMP_DOT[tempLevel(p.v)]}" stroke="#fff" stroke-width="1.2"/>`; });
+  // numbers: the important ones first, each only where it covers neither a dot nor another number
+  const max=pts.reduce((m,p)=>p.v>=m.v?p:m, pts[0]);
+  const peak=(p,i)=>(!i||pts[i-1].v<=p.v)&&(i===pts.length-1||pts[i+1].v<=p.v);
+  const rank=(p,i)=>p===max?0:i===pts.length-1?1:p.v>=38?2:p.med?3:peak(p,i)?4:5;
+  const boxes=[];
+  pts.map((p,i)=>({p,r:rank(p,i)})).sort((a,b)=>a.r-b.r).forEach(({p,r})=>{
+    const px=Math.min(W-padR-11,Math.max(padL+11,x(p.t)));
+    for (const cy of [y(p.v)-12, y(p.v)+13]){
+      if (cy<6||cy>padT+ih-4) continue;
+      if (boxes.some(b=>Math.abs(b.x-px)<25&&Math.abs(b.y-cy)<12)) continue;
+      if (pts.some(q=>q!==p&&Math.abs(x(q.t)-px)<15&&Math.abs(y(q.v)-cy)<9)) continue;
+      boxes.push({x:px,y:cy});
+      s+=`<text x="${px.toFixed(1)}" y="${(cy+4).toFixed(1)}" font-size="11" font-weight="${r<4?800:600}" fill="${r<4?'#1a1d24':'#5a6778'}" stroke="#fff" stroke-width="2.5" paint-order="stroke" text-anchor="middle">${fmtTemp(p.v)}</text>`;
+      break;
+    }
   });
   return s+'</svg>';
 }
+
+function tempDayDetails(set, day){
+  const pts=tempPtsOn(set.pts,day), doses=tempDosesOn(set.pts,day);
+  if (!pts.length && !doses.length) return TEMP_STAT_EMPTY;
+  const doseRows=doses.map(p=>{ const m=TEMP_MEDS.find(z=>z.k===p.med);
+    return `<div class="td-dose"><i>${TEMP_MED_CH[p.med]||'•'}</i><b>${tsHHMM(new Date(p.medT))}</b><span>${m?`${m.en} · ${m.ru}`:escH(p.med)}${p.dose?` <u>${escH(p.dose)}</u>`:''}</span>${tempBadge(p.v)}</div>`; }).join('');
+  const notes=pts.filter(p=>p.note).map(p=>`<div class="td-note">📝 <b>${tsHHMM(new Date(p.t))}</b>${escH(p.note)}</div>`).join('');
+  const rows=pts.map(p=>`<div class="td-row"><span>${tsHHMM(new Date(p.t))}</span>${tempBadge(p.v)}</div>`).join('');
+  return `${doseRows?`<div class="td-doses">${doseRows}</div>`:`<div class="st-tnote">No medicine recorded · лекарства не записаны</div>`}${notes}
+    ${pts.length?`<details class="td-all"><summary>All measurements · все замеры: ${pts.length}</summary><div class="td-list">${rows}</div></details>`:''}`;
+}
+
+function tempDaysHtml(){
+  const {sets,dates}=tempStat, many=sets.length>1;
+  const busy=dates.filter(d=>sets.some(s=>tempPtsOn(s.pts,d).length||tempDosesOn(s.pts,d).length));
+  const day=busy.includes(tempStatDay)?tempStatDay:busy[busy.length-1];
+  if (!day) return `<div class="st-card">${TEMP_STAT_EMPTY}</div>`;
+  if (many) return tempBothHtml(dates,day);
+  const set=sets[0], last=set.pts[set.pts.length-1], pts=tempPtsOn(set.pts,day);
+  return `<div class="st-card"><div class="tt-cap" style="margin-top:0">Last measured · последний замер</div>
+    <div class="tl-last">${last?`${tempBadge(last.v)}<small>${tempWhen(last.t)}</small>`:'<small>—</small>'}</div>
+    <div class="tt-cap">Highest each day, tap to open · максимум за день, нажмите на день</div>${tempTiles(set,dates,day)}
+    <div class="td-head">${wdShort(day)} ${day.slice(8)}.${day.slice(5,7)}<small>by hour · по часам</small></div>
+    ${pts.length?svgTempDay(pts,tempDosesOn(set.pts,day),day):''}${tempDayDetails(set,day)}</div>`;
+}
+// both children: one strip of days and the two charts right under each other
+function tempBothHtml(dates, day){
+  const {sets}=tempStat, month=dates.length>7;
+  const pad=month?(new Date(dates[0]+'T12:00').getDay()+6)%7:0;
+  const wd=month?['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(w=>`<span class="tt-wd">${w}</span>`).join(''):'';
+  const strip=dates.map(d=>{
+    const vals=sets.map(s=>{ const p=tempPtsOn(s.pts,d); return p.length?Math.max(...p.map(q=>q.v)):null; });
+    const none=!sets.some(s=>tempPtsOn(s.pts,d).length||tempDosesOn(s.pts,d).length);
+    return `<button class="tt tt2${d===day?' on':''}" ${none?'disabled':''} onclick="pickTempDay('${d}')"><small>${month?+d.slice(8):`${wdShort(d)} ${+d.slice(8)}`}</small>${
+      vals.map(v=>v===null?'<b class="no">–</b>':`<b class="tv-${tempLevel(v)}">${fmtTemp(v)}</b>`).join('')}</button>`; }).join('');
+  const charts=sets.map(s=>{ const pts=tempPtsOn(s.pts,day), last=pts[pts.length-1];
+    return `<div class="td-line"><span class="td-name ${s.cls}">${s.name}</span>${last?`<small>last · последний ${tsHHMM(new Date(last.t))}</small>${tempBadge(last.v)}`:''}</div>
+      ${pts.length?svgTempDay(pts,tempDosesOn(s.pts,day),day,150):TEMP_STAT_EMPTY}`; }).join('');
+  const cal=`<div class="tt-cap" style="margin-top:0">Day max · максимум: Lev / Mark</div><div class="tt-grid">${wd}${'<span></span>'.repeat(pad)}${strip}</div>`;
+  const pair=`<div class="td-head" style="margin:0 0 -2px;padding:0;border:0">${wdShort(day)} ${day.slice(8)}.${day.slice(5,7)}<small>by hour · по часам</small></div><div class="td-pair">${charts}</div>`;
+  // a month calendar is tall: it goes below so both charts stay on the first screen
+  return `<div class="st-card">${month?pair:cal+'<div style="height:10px"></div>'+pair}</div>${month?`<div class="st-card">${cal}</div>`:''}
+    <div class="st-card">${sets.map(s=>`<div class="td-name ${s.cls}">${s.name}</div>${tempDayDetails(s,day)}`).join('')}</div>`;
+}
+window.pickTempDay = function(d){
+  tempStatDay=d;
+  const el=document.getElementById('temp-stat'); if (el) el.innerHTML=tempDaysHtml();
+  if (tempStat.sets.length>1 && tempStat.dates.length>7) window.scrollTo(0,0);
+};
 function tempWhen(t){
   const d=new Date(t), iso=dateISO(d), hm=tsHHMM(d);
   return iso===todayISO() ? `today ${hm}` : `${iso.slice(8)}.${iso.slice(5,7)} ${hm}`;
 }
-function tempDoses(pts){
-  return TEMP_MEDS.map(m=>{ const n=pts.filter(p=>p.med===m.k).length; return n?`${m.en} ×${n}`:''; }).filter(Boolean).join(' · ');
-}
-const TEMP_STAT_HEAD = `<div class="st-head"><div class="ci" style="background:#FCE4E1">🌡</div><div class="ct">Temperature <small>°C · температура</small></div></div>`;
 const TEMP_STAT_EMPTY = `<div class="empty" style="padding:12px;font-size:12px">No measurements · замеров нет</div>`;
-function tempStatsOne(pts, dates, err){
-  let body;
-  if (err) body = `<div class="empty" style="padding:12px;font-size:12px">Could not load · не удалось загрузить</div>`;
-  else if (!pts.length) body = TEMP_STAT_EMPTY;
-  else {
-    const last=pts[pts.length-1], max=pts.reduce((m,p)=>p.v>=m.v?p:m), lv=tempLevel(last.v), doses=tempDoses(pts);
-    const [en,ru]={ok:['Normal','норма'],warm:['Above normal','выше нормы'],high:['High','высокая'],low:['Low','низкая']}[lv];
-    body = `<div class="st-big">${fmtTemp(last.v)} <small>°C · ${tempWhen(last.t)}</small></div>
-      <span class="st-verdict tv-${lv}">${en} · ${ru}</span>
-      ${svgTemp([{pts,color:'#8a95a1',byLevel:true}], dates, 170)}
-      <div class="st-tnote">Highest · максимум: <b>${fmtTemp(max.v)}</b> · ${tempWhen(max.t)}
-      ${doses?`<br><i style="background:#7B5BB5"></i>Medicine · лекарства: <b>${doses}</b>`:''}</div>`;
-  }
-  return `<div class="st-sect">🌡 Temperature <span class="vr">· температура</span></div><div class="st-card">${TEMP_STAT_HEAD}${body}</div>`;
+
+// log: every measurement, newest first; days fold, the newest one is open
+let tempLogOpen = null;   // Set of open days, null = only the newest
+window.tempLogToggle = function(d, open){
+  if (!tempLogOpen) tempLogOpen=new Set();
+  open ? tempLogOpen.add(d) : tempLogOpen.delete(d);
+};
+function tempLogRows(pts, short){
+  const LO=35.5, HI=39.5, pos=v=>Math.min(100,Math.max(5,(v-LO)/(HI-LO)*100));
+  return [...pts].reverse().map(p=>{ const m=TEMP_MEDS.find(z=>z.k===p.med);
+    return `<div class="jr"><span>${tsHHMM(new Date(p.t))}</span><div class="jr-bar"><i style="width:${pos(p.v)}%;background:${TEMP_DOT[tempLevel(p.v)]}"></i><u style="left:${pos(37)}%"></u><u style="left:${pos(38)}%"></u></div><b>${fmtTemp(p.v)}</b></div>
+      ${p.medT?`<div class="jr-med">💊 ${tsHHMM(new Date(p.medT))} ${m?(short?m.en:`${m.en} · ${m.ru}`):escH(p.med)}${p.dose?`, ${escH(p.dose)}`:''}</div>`:''}
+      ${p.note?`<div class="jr-note">📝 ${escH(p.note)}</div>`:''}`; }).join('');
 }
-function tempStatsBoth(L, M, dates, legend, err){
-  const tile=(pts,cls,name)=>{ const p=pts[pts.length-1];
-    return `<div class="${cls}">${p?fmtTemp(p.v)+' °C':'—'}<small>${name}${p?' · '+tempWhen(p.t):''}</small></div>`; };
-  const dl=tempDoses(L), dm=tempDoses(M);
-  const body = err ? `<div class="empty" style="padding:12px;font-size:12px">Could not load · не удалось загрузить</div>`
-    : !L.length && !M.length ? TEMP_STAT_EMPTY
-    : `<div class="st-avg2">${tile(L,'a-lev','Lev')}${tile(M,'a-mark','Mark')}</div>
-      ${svgTemp([{pts:L,color:'#2A6B88'},{pts:M,color:'#5C9B72'}], dates, 170)}${legend}
-      ${dl||dm?`<div class="st-tnote">Medicine (marks below) · лекарства (метки внизу):${dl?`<br>Lev: <b>${dl}</b>`:''}${dm?`<br>Mark: <b>${dm}</b>`:''}</div>`:''}`;
-  return `<div class="st-sect">🌡 Temperature <span class="vr">· температура, оба</span></div><div class="st-card">${TEMP_STAT_HEAD}${body}</div>`;
+function tempLogHtml(){
+  const {sets,dates}=tempStat, many=sets.length>1;
+  const days=[...dates].reverse().filter(d=>sets.some(s=>tempPtsOn(s.pts,d).length));
+  if (!days.length) return `<div class="st-card">${TEMP_STAT_EMPTY}</div>`;
+  return days.map((d,i)=>{
+    const parts=sets.map(s=>({s,pts:tempPtsOn(s.pts,d)})).filter(x=>x.pts.length);
+    const max=parts.map(({s,pts})=>`${many?`<span class="${s.cls}">${s.name}</span> `:''}${tempBadge(Math.max(...pts.map(p=>p.v)))}`).join(' ');
+    const open=tempLogOpen?tempLogOpen.has(d):i===0;
+    return `<details class="st-card jr-day" ${open?'open':''} ontoggle="tempLogToggle('${d}',this.open)">
+      <summary><b>${wdShort(d)} ${d.slice(8)}.${d.slice(5,7)}</b><span>max ${max}</span></summary>
+      ${many?`<div class="jr2">${sets.map(s=>`<div><div class="td-name ${s.cls}">${s.name}</div>${tempLogRows(tempPtsOn(s.pts,d),true)||'—'}</div>`).join('')}</div>`:tempLogRows(parts[0].pts)}</details>`;
+  }).join('');
+}
+
+const tempStatOpt = {child:'both', view:'days', period:7};
+let tempStatReq = 0;
+window.setTempStats = function(k, v){ tempStatOpt[k]=v; renderTempStats(); };
+async function renderTempStats(){
+  const o=tempStatOpt, req=++tempStatReq, root=document.getElementById('temp-stat');
+  ['lev','mark','both'].forEach(c=>document.getElementById('ts-'+c).classList.toggle('active',o.child===c));
+  ['days','log'].forEach(v=>document.getElementById('ts-'+v).classList.toggle('on',o.view===v));
+  [7,30].forEach(p=>document.getElementById('ts-'+p).classList.toggle('on',o.period===p));
+  const dates=[]; for (let i=o.period-1;i>=0;i--){ const d=new Date(); d.setHours(12,0,0,0); d.setDate(d.getDate()-i); dates.push(dateISO(d)); }
+  if (!root.innerHTML) root.innerHTML='<div class="loading">Загрузка... / Loading...</div>';
+  const {data,error}=await db.from(T_TEMP).select('*').gte('date',dates[0]).order('date',{ascending:true}).order('time',{ascending:true});
+  if (req!==tempStatReq) return;   // a newer request is on its way
+  if (error){ console.error(error); root.innerHTML='<div class="st-card"><div class="empty" style="padding:12px;font-size:12px">Could not load · не удалось загрузить</div></div>'; return; }
+  const series=c=>data.filter(e=>e.child===c).map(e=>({t:+new Date(e.date+'T'+String(e.time).slice(0,5)), v:Number(e.temp_c),
+    note:e.note, med:e.medicine, dose:e.med_dose, medT:e.med_at?+new Date(e.med_at):null})).sort((a,b)=>a.t-b.t);
+  const all=[{k:'lev',name:'Lev',cls:'c-lev'},{k:'mark',name:'Mark',cls:'c-mark'}];
+  tempStat={dates, sets:all.filter(x=>o.child==='both'||o.child===x.k).map(x=>({...x,pts:series(x.k)}))};
+  root.innerHTML = o.view==='log' ? tempLogHtml() : tempDaysHtml();
 }
 
 let statsDates=[];
@@ -5280,10 +5441,8 @@ async function renderStats(){
     const g=weightGainPerWeek(cs.wt);
     const wtSeries=cs.wt.filter(p=>p.d>=start);
 
-    const tempH=tempStatsOne(cs.temp, dates, D.TEerr);
 
     root.innerHTML = insH + `
-      ${cs.temp.length?tempH:''}
       <div class="st-sect">🍽 Food <span class="vr">· еда</span></div>
       <div class="st-card">
         <div class="st-head"><div class="ci" style="background:#FCE0E0">🍼</div><div class="ct">Formula <small>volume, ml · смесь</small></div></div>
@@ -5346,8 +5505,7 @@ async function renderStats(){
         <div class="st-big">${cs.wt.length?cs.wt[cs.wt.length-1].v.toFixed(2):'—'} <small>kg</small></div>
         ${g!==null?`<span class="st-verdict ${g>=90&&g<=180?'ok':'neu'}">${g>=90&&g<=180?'✓':''} +${g} g/week <span class="vr">· ${g>=90&&g<=180?'растёт как надо':'прибавка'}</span></span>`:''}
         ${svgLine(wtSeries.length>1?wtSeries:cs.wt.slice(-6), 100, '#8A5F1A', v=>v.toFixed(2))}
-      </div>
-      ${cs.temp.length?'':tempH}`;
+      </div>`;
   } else {
     // ═══ BOTH MODE ═══
     const L=childSeries(D,'lev',dates), M=childSeries(D,'mark',dates);
@@ -5381,11 +5539,8 @@ async function renderStats(){
       <span><i style="display:inline-block;width:10px;height:10px;border-radius:3px;background:#5C9B72;margin-right:4px;vertical-align:-1px"></i>Mark · Марк</span></div>`;
     const wtLser=L.wt.filter(p=>p.d>=start), wtMser=M.wt.filter(p=>p.d>=start);
 
-    const hasTemp=L.temp.length||M.temp.length;
-    const tempH=tempStatsBoth(L.temp, M.temp, dates, legend, D.TEerr);
 
     root.innerHTML = insH + `
-      ${hasTemp?tempH:''}
       <div class="st-sect">🍽 Food <span class="vr">· еда, оба</span></div>
       <div class="st-card">
         <div class="st-head"><div class="ci" style="background:#FCE0E0">🍼</div><div class="ct">Formula <small>ml · смесь</small></div></div>
@@ -5453,8 +5608,7 @@ async function renderStats(){
           <div class="a-mark">${wtM?wtM.v.toFixed(2):'—'} kg<small>Mark${gM!==null?` · +${gM} g/wk`:''}</small></div>
         </div>
         ${chart(svgLine2(wtLser.length>1?wtLser:L.wt.slice(-6), wtMser.length>1?wtMser:M.wt.slice(-6), 110)+legend)}
-      </div>
-      ${hasTemp?'':tempH}`;
+      </div>`;
   }
 }
 
