@@ -475,6 +475,9 @@ body[data-view="health"]{background:linear-gradient(180deg,#E8F2EC 0%,#F2F8F4 55
 .st-verdict.warn{background:#FDF1DC;color:#C77700}
 .st-verdict.neu{background:#EEF1F5;color:#5a6778}
 .st-verdict .vr{font-size:11px;font-weight:600;color:#98a2ad}
+.st-tnote{font-size:12px;line-height:1.6;color:#5a6778;margin-top:8px}
+.st-tnote b{color:#1a1d24}
+.st-tnote i{display:inline-block;width:3px;height:9px;border-radius:2px;margin-right:6px}
 .st-card svg{display:block;width:100%;height:auto;margin-top:10px}
 .st-sect{font-size:12px;font-weight:800;color:#1A3550;text-transform:uppercase;letter-spacing:.08em;margin:16px 4px 8px;display:flex;gap:6px;align-items:center}
 .st-sect .vr{text-transform:none;letter-spacing:0;font-size:11px;font-weight:600;color:#98a2ad}
@@ -4882,6 +4885,7 @@ function subscribeRealtime(){
   db.channel('temp-changes').on('postgres_changes', { event:'*', schema:'public', table:T_TEMP }, () => {
     if (view==='home') renderHome();
     else if (view==='temp' && viewStep==='form') renderTempList();
+    else if (view==='stats') renderStats();
     else if (view==='history') renderHistory();
   }).subscribe();
 }
@@ -5077,14 +5081,15 @@ function splitSleep(rows){
 
 async function fetchStatsData(startISO,endISO){
   const sleepStart=(()=>{const d=new Date(startISO+'T12:00:00');d.setDate(d.getDate()-1);return dateISO(d);})();
-  const [F,S,WA,SL,WT]=await Promise.all([
+  const [F,S,WA,SL,WT,TE]=await Promise.all([
     db.from(T_FORMULA).select('*').gte('date',startISO).lte('date',endISO),
     db.from(T_SOLIDS ).select('*').gte('date',startISO).lte('date',endISO),
     db.from(T_WATER  ).select('*').gte('date',startISO).lte('date',endISO),
     db.from(T_SLEEP  ).select('*').gte('date',sleepStart).lte('date',endISO),
     db.from(T_WEIGHT ).select('*').lte('date',endISO).order('date',{ascending:true}).order('time',{ascending:true}),
+    db.from(T_TEMP   ).select('*').gte('date',startISO).lte('date',endISO).order('date',{ascending:true}).order('time',{ascending:true}),
   ]);
-  return {F:F.data||[],S:S.data||[],WA:WA.data||[],SL:SL.data||[],WT:WT.data||[]};
+  return {TE:TE.data||[],TEerr:!!TE.error,F:F.data||[],S:S.data||[],WA:WA.data||[],SL:SL.data||[],WT:WT.data||[]};
 }
 
 function childSeries(D, c, dates){
@@ -5101,7 +5106,9 @@ function childSeries(D, c, dates){
     return {n:rows.length, cons: cons[cons.length-1]||''};
   });
   const wt = WT.map(w=>({d:w.date,v:parseFloat(w.weight_kg)})).filter(p=>!isNaN(p.v));
-  return {ml,tsp,wml,nights,naps,stool,wt,F,S,SL};
+  const temp = D.TE.filter(e=>e.child===c).map(e=>({t:+new Date(e.date+'T'+String(e.time).slice(0,5)), v:Number(e.temp_c),
+    med:e.medicine, dose:e.med_dose, medT:e.med_at?+new Date(e.med_at):null})).sort((a,b)=>a.t-b.t);
+  return {ml,tsp,wml,nights,naps,stool,wt,temp,F,S,SL};
 }
 
 function avgNz(a){ const nz=a.filter(v=>v>0); return nz.length? nz.reduce((s,v)=>s+v,0)/nz.length : 0; }
@@ -5148,6 +5155,97 @@ function buildInsights(name, cs){
   return out;
 }
 
+// ── temperature: every measurement on a true time axis, with the 37 and 38 limits
+const TEMP_DOT = {ok:'#3BA968', warm:'#E8A020', high:'#C8353B', low:'#4A88B8'};
+function svgTemp(lines, dates, H){
+  // lines: [{pts:[{t,v,medT}], color, byLevel}]
+  const W=347,padL=28,padR=10,padT=16,padB=18, ih=H-padT-padB, iw=W-padL-padR;
+  const t0=+new Date(dates[0]+'T00:00'), endD=new Date(dates[dates.length-1]+'T00:00');
+  endD.setDate(endD.getDate()+1);
+  const t1=+endD;
+  const all=lines.flatMap(l=>l.pts.map(p=>p.v));
+  const lo=Math.min(36, Math.min(...all)-0.2), hi=Math.max(39, Math.max(...all)+0.3);
+  const x=t=>padL+Math.min(1,Math.max(0,(t-t0)/(t1-t0)))*iw, y=v=>padT+ih-(v-lo)/(hi-lo)*ih;
+  const band=(a,b,c)=>`<rect x="${padL}" y="${y(b).toFixed(1)}" width="${iw}" height="${(y(a)-y(b)).toFixed(1)}" fill="${c}"/>`;
+  let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Temperature / Температура">`;
+  s+=band(lo,37,'#EFF8F1')+band(37,38,'#FEF7E8')+band(38,hi,'#FDEEEE');
+  [[37,'#C77700'],[38,'#C8353B']].forEach(([v,c])=>{
+    s+=`<line x1="${padL}" x2="${W-padR}" y1="${y(v)}" y2="${y(v)}" stroke="${c}" stroke-width="1" stroke-dasharray="3 3" opacity=".6"/>`;
+    s+=`<text x="${padL-5}" y="${y(v)+3.5}" font-size="10" font-weight="700" fill="${c}" text-anchor="end">${v}</text>`;
+  });
+  // x labels
+  const lab=(px,tx)=>`<text x="${px.toFixed(1)}" y="${H-3}" font-size="9.5" font-weight="600" fill="#98a2ad" text-anchor="middle">${tx}</text>`;
+  if (dates.length===1) [0,6,12,18].forEach(h=>{ s+=lab(padL+h/24*iw+(h?0:10), String(h).padStart(2,'0')+':00'); });
+  else {
+    const slot=iw/dates.length, step=dates.length<=7?1:5;
+    dates.forEach((d,i)=>{
+      if (dates.length<=7 && i) s+=`<line x1="${padL+i*slot}" x2="${padL+i*slot}" y1="${padT}" y2="${padT+ih}" stroke="#000" opacity=".05"/>`;
+      if ((dates.length-1-i)%step===0) s+=lab(padL+(i+.5)*slot, dates.length<=7?wdShort(d):String(+d.slice(8)));
+    });
+  }
+  const nums=[];   // where numbers already stand
+  lines.forEach(l=>{
+    if (!l.pts.length) return;
+    // no line across gaps longer than 36 h: nothing was measured there
+    let seg=[]; const segs=[];
+    l.pts.forEach((p,i)=>{ if (i && p.t-l.pts[i-1].t>36*3600000){ segs.push(seg); seg=[]; } seg.push(p); });
+    segs.push(seg);
+    segs.filter(g=>g.length>1).forEach(g=>{
+      s+=`<polyline points="${g.map(p=>x(p.t).toFixed(1)+','+y(p.v).toFixed(1)).join(' ')}" fill="none" stroke="${l.color}" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>`;
+    });
+    l.pts.forEach(p=>{
+      if (p.medT){ const mx=x(p.medT).toFixed(1);
+        s+=`<line x1="${mx}" x2="${mx}" y1="${padT+ih-9}" y2="${padT+ih}" stroke="${l.byLevel?'#7B5BB5':l.color}" stroke-width="3" stroke-linecap="round"/>`; }
+      s+=`<circle cx="${x(p.t).toFixed(1)}" cy="${y(p.v).toFixed(1)}" r="${dates.length>7?3:4}" fill="${l.byLevel?TEMP_DOT[tempLevel(p.v)]:l.color}" stroke="#fff" stroke-width="1.2"/>`;
+    });
+    // numbers: the highest and the last one
+    const last=l.pts[l.pts.length-1], max=l.pts.reduce((m,p)=>p.v>=m.v?p:m);
+    const num=(p,below)=>{ const px=Math.min(W-padR-10,Math.max(padL+10,x(p.t)));
+      return `<text x="${px.toFixed(1)}" y="${(y(p.v)+(below?15:-8)).toFixed(1)}" font-size="11" font-weight="800" fill="${l.byLevel?'#1a1d24':l.color}" text-anchor="middle">${fmtTemp(p.v)}</text>`; };
+    const near=nums.some(n=>Math.abs(n.x-x(max.t))<28 && Math.abs(n.y-y(max.v))<14);
+    nums.push({x:x(max.t), y:y(max.v)});
+    s+=num(max,near);
+    // with two children the last values are in the tiles above the chart
+    if (last!==max && lines.length===1) s+=num(last, y(last.v)+15<padT+ih-10);
+  });
+  return s+'</svg>';
+}
+function tempWhen(t){
+  const d=new Date(t), iso=dateISO(d), hm=tsHHMM(d);
+  return iso===todayISO() ? `today ${hm}` : `${iso.slice(8)}.${iso.slice(5,7)} ${hm}`;
+}
+function tempDoses(pts){
+  return TEMP_MEDS.map(m=>{ const n=pts.filter(p=>p.med===m.k).length; return n?`${m.en} ×${n}`:''; }).filter(Boolean).join(' · ');
+}
+const TEMP_STAT_HEAD = `<div class="st-head"><div class="ci" style="background:#FCE4E1">🌡</div><div class="ct">Temperature <small>°C · температура</small></div></div>`;
+const TEMP_STAT_EMPTY = `<div class="empty" style="padding:12px;font-size:12px">No measurements · замеров нет</div>`;
+function tempStatsOne(pts, dates, err){
+  let body;
+  if (err) body = `<div class="empty" style="padding:12px;font-size:12px">Could not load · не удалось загрузить</div>`;
+  else if (!pts.length) body = TEMP_STAT_EMPTY;
+  else {
+    const last=pts[pts.length-1], max=pts.reduce((m,p)=>p.v>=m.v?p:m), lv=tempLevel(last.v), doses=tempDoses(pts);
+    const [en,ru]={ok:['Normal','норма'],warm:['Above normal','выше нормы'],high:['High','высокая'],low:['Low','низкая']}[lv];
+    body = `<div class="st-big">${fmtTemp(last.v)} <small>°C · ${tempWhen(last.t)}</small></div>
+      <span class="st-verdict tv-${lv}">${en} · ${ru}</span>
+      ${svgTemp([{pts,color:'#8a95a1',byLevel:true}], dates, 170)}
+      <div class="st-tnote">Highest · максимум: <b>${fmtTemp(max.v)}</b> · ${tempWhen(max.t)}
+      ${doses?`<br><i style="background:#7B5BB5"></i>Medicine · лекарства: <b>${doses}</b>`:''}</div>`;
+  }
+  return `<div class="st-sect">🌡 Temperature <span class="vr">· температура</span></div><div class="st-card">${TEMP_STAT_HEAD}${body}</div>`;
+}
+function tempStatsBoth(L, M, dates, legend, err){
+  const tile=(pts,cls,name)=>{ const p=pts[pts.length-1];
+    return `<div class="${cls}">${p?fmtTemp(p.v)+' °C':'—'}<small>${name}${p?' · '+tempWhen(p.t):''}</small></div>`; };
+  const dl=tempDoses(L), dm=tempDoses(M);
+  const body = err ? `<div class="empty" style="padding:12px;font-size:12px">Could not load · не удалось загрузить</div>`
+    : !L.length && !M.length ? TEMP_STAT_EMPTY
+    : `<div class="st-avg2">${tile(L,'a-lev','Lev')}${tile(M,'a-mark','Mark')}</div>
+      ${svgTemp([{pts:L,color:'#2A6B88'},{pts:M,color:'#5C9B72'}], dates, 170)}${legend}
+      ${dl||dm?`<div class="st-tnote">Medicine (marks below) · лекарства (метки внизу):${dl?`<br>Lev: <b>${dl}</b>`:''}${dm?`<br>Mark: <b>${dm}</b>`:''}</div>`:''}`;
+  return `<div class="st-sect">🌡 Temperature <span class="vr">· температура, оба</span></div><div class="st-card">${TEMP_STAT_HEAD}${body}</div>`;
+}
+
 let statsDates=[];
 async function renderStats(){
   const root=document.getElementById('stats-content');
@@ -5182,7 +5280,10 @@ async function renderStats(){
     const g=weightGainPerWeek(cs.wt);
     const wtSeries=cs.wt.filter(p=>p.d>=start);
 
+    const tempH=tempStatsOne(cs.temp, dates, D.TEerr);
+
     root.innerHTML = insH + `
+      ${cs.temp.length?tempH:''}
       <div class="st-sect">🍽 Food <span class="vr">· еда</span></div>
       <div class="st-card">
         <div class="st-head"><div class="ci" style="background:#FCE0E0">🍼</div><div class="ct">Formula <small>volume, ml · смесь</small></div></div>
@@ -5245,7 +5346,8 @@ async function renderStats(){
         <div class="st-big">${cs.wt.length?cs.wt[cs.wt.length-1].v.toFixed(2):'—'} <small>kg</small></div>
         ${g!==null?`<span class="st-verdict ${g>=90&&g<=180?'ok':'neu'}">${g>=90&&g<=180?'✓':''} +${g} g/week <span class="vr">· ${g>=90&&g<=180?'растёт как надо':'прибавка'}</span></span>`:''}
         ${svgLine(wtSeries.length>1?wtSeries:cs.wt.slice(-6), 100, '#8A5F1A', v=>v.toFixed(2))}
-      </div>`;
+      </div>
+      ${cs.temp.length?'':tempH}`;
   } else {
     // ═══ BOTH MODE ═══
     const L=childSeries(D,'lev',dates), M=childSeries(D,'mark',dates);
@@ -5279,7 +5381,11 @@ async function renderStats(){
       <span><i style="display:inline-block;width:10px;height:10px;border-radius:3px;background:#5C9B72;margin-right:4px;vertical-align:-1px"></i>Mark · Марк</span></div>`;
     const wtLser=L.wt.filter(p=>p.d>=start), wtMser=M.wt.filter(p=>p.d>=start);
 
+    const hasTemp=L.temp.length||M.temp.length;
+    const tempH=tempStatsBoth(L.temp, M.temp, dates, legend, D.TEerr);
+
     root.innerHTML = insH + `
+      ${hasTemp?tempH:''}
       <div class="st-sect">🍽 Food <span class="vr">· еда, оба</span></div>
       <div class="st-card">
         <div class="st-head"><div class="ci" style="background:#FCE0E0">🍼</div><div class="ct">Formula <small>ml · смесь</small></div></div>
@@ -5347,7 +5453,8 @@ async function renderStats(){
           <div class="a-mark">${wtM?wtM.v.toFixed(2):'—'} kg<small>Mark${gM!==null?` · +${gM} g/wk`:''}</small></div>
         </div>
         ${chart(svgLine2(wtLser.length>1?wtLser:L.wt.slice(-6), wtMser.length>1?wtMser:M.wt.slice(-6), 110)+legend)}
-      </div>`;
+      </div>
+      ${hasTemp?'':tempH}`;
   }
 }
 
