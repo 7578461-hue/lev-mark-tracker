@@ -428,6 +428,7 @@ input:checked + .tog-tr::after{transform:translateX(22px)}
 .tod-row.k-solid{border-color:#5C8B6F}
 .tod-row.k-med{border-color:#D86040}
 .tod-row.k-weight{border-color:#8A5F1A}
+.tod-row.k-temp{border-color:#C8453B}
 .tod-row.k-summary{border-color:#7A5A95}
 .tod-ico{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0}
 .tod-row.k-formula .tod-ico{background:#FCE0E0;color:#D85060}
@@ -437,6 +438,7 @@ input:checked + .tog-tr::after{transform:translateX(22px)}
 .tod-row.k-solid .tod-ico{background:#E0F0DC;color:#5C8B6F}
 .tod-row.k-med .tod-ico{background:#FCE6E0;color:#D86040}
 .tod-row.k-weight .tod-ico{background:#F4F0E5;color:#8A5F1A}
+.tod-row.k-temp .tod-ico{background:#FCE4E1;color:#C8453B}
 .tod-row.k-summary .tod-ico{background:#EFE5F5;color:#7A5A95}
 .tod-ico svg{width:16px;height:16px;display:block}
 .tod-ico img{width:22px;height:22px;object-fit:contain;display:block}
@@ -1010,6 +1012,43 @@ body[data-view="sleep"] .topbar{background:rgba(255,255,255,.88);backdrop-filter
 .wbar.wb-sleep .wb-ar{color:#5B3B95}
 .wbar.wb-eod .wb-ar{color:#D85020}
 
+/* ── TEMPERATURE ── */
+.wbar.wb-temp{background:linear-gradient(135deg,#E0675C 0%,#B83A3A 100%);box-shadow:0 6px 16px rgba(200,69,59,.22)}
+.wbar.wb-temp .wb-ar{color:#B83A3A}
+.temp-step{display:grid;grid-template-columns:64px 1fr 64px;gap:10px;align-items:stretch}
+.temp-step button{font-family:inherit;font-size:28px;font-weight:600;border-radius:var(--r);border:.5px solid var(--bmd);background:var(--bg);color:var(--text);cursor:pointer;touch-action:manipulation;min-height:64px}
+.temp-step button:active{transform:scale(.97)}
+.temp-step input{width:100%;min-width:0;text-align:center;font-family:inherit;font-size:34px;font-weight:700;border:.5px solid var(--bmd);border-radius:var(--r);background:var(--bg);color:var(--text);outline:none;-webkit-appearance:none}
+.temp-verdict{margin-top:10px;padding:10px 12px;border-radius:var(--rsm);font-size:14px;font-weight:700;line-height:1.35;text-align:center}
+.temp-verdict:empty{display:none}
+.temp-verdict small{display:block;font-size:12px;font-weight:500;margin-top:2px}
+.tv-ok{background:var(--ok-bg);color:var(--ok)}
+.tv-warm,.tv-low{background:var(--warn-bg);color:var(--warn)}
+.tv-high{background:var(--bad-bg);color:var(--bad)}
+.tq-cap{font-size:11px;font-weight:700;margin:12px 2px 6px;color:#5a6778}
+.tq-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.tq-grid button{font-family:inherit;font-size:19px;font-weight:700;min-height:54px;border:none;border-radius:14px;cursor:pointer;touch-action:manipulation}
+.tq-grid button:active{transform:scale(.96)}
+.te-when{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:14px;font-weight:600}
+.te-when small{display:block;font-size:12px;font-weight:500;color:var(--hint);margin-top:1px}
+.te-when button{font-family:inherit;font-size:13px;font-weight:600;color:var(--lev);background:none;border:none;text-decoration:underline;padding:10px 0;cursor:pointer}
+.mark-active .te-when button{color:var(--mark)}
+.tm-btn{display:flex;align-items:center;gap:12px;width:100%;min-height:56px;text-align:left;font-family:inherit;padding:10px 12px;border-radius:14px;border:1.5px solid var(--bmd);background:var(--surface);margin-top:8px;color:var(--text);cursor:pointer;touch-action:manipulation}
+.tm-btn b{font-size:15px;display:block}.tm-btn small{font-size:12px;color:var(--muted)}
+.tm-btn .tm-dose{margin-left:auto;font-size:16px;font-weight:800;white-space:nowrap}
+.tm-btn .tm-c{width:24px;height:24px;border-radius:50%;border:1.5px solid #b9b9b4;flex-shrink:0;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:14px}
+.tm-btn.on{background:var(--lev-bg);border-color:var(--lev)}.tm-btn.on .tm-c{background:var(--lev);border-color:var(--lev)}
+.mark-active .tm-btn.on{background:var(--mark-bg);border-color:var(--mark)}.mark-active .tm-btn.on .tm-c{background:var(--mark);border-color:var(--mark)}
+.tm-time{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px;font-size:14px;font-weight:600}
+.tm-time input{width:130px}
+.tm-last{font-size:13px;line-height:1.4;font-weight:600;background:var(--bg);border-radius:10px;padding:9px 11px}
+.tm-warn{margin-top:10px;font-size:12px;line-height:1.4;color:var(--warn);background:var(--warn-bg);border-radius:10px;padding:8px 10px;font-weight:600}
+.dm-temp .dm-med{margin-top:4px;color:#1a1d24;font-weight:600}
+.temp-methods .chip{flex:1 1 44%;text-align:center;padding:10px 8px}
+.temp-num{display:inline-block;padding:2px 8px;border-radius:9px;font-weight:700}
+.dm-temp{margin-top:6px;text-align:center;font-size:10px;color:#5a6778}
+.dm-temp .temp-num{font-size:12px}
+
 /* Tiles in modern style */
 .tiles-modern{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:12px}
 .tile-modern{
@@ -1074,6 +1113,7 @@ body[data-view="sleep"] .topbar{background:rgba(255,255,255,.88);backdrop-filter
   <symbol id="i-broccoli" viewBox="0 0 24 24"><circle cx="8" cy="9" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="16" cy="9" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="7" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 12l-1 8M16 12l1 8M12 11v9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
   <symbol id="i-pill" viewBox="0 0 24 24"><rect x="3" y="9" width="18" height="6" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><line x1="12" y1="9" x2="12" y2="15" stroke="currentColor" stroke-width="1.8"/></symbol>
   <symbol id="i-scale" viewBox="0 0 24 24"><path d="M4 7h16l-2 13H6L4 7zM9 3h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="13" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+  <symbol id="i-temp" viewBox="0 0 24 24"><path d="M14 14.2V5a2.5 2.5 0 00-5 0v9.2a4.2 4.2 0 105 0z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="11.5" cy="17.5" r="1.6" fill="currentColor"/><path d="M11.5 16V9M17.5 6h2.5M17.5 9.5h2.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
   <symbol id="i-bell" viewBox="0 0 24 24"><path d="M18 16v-5a6 6 0 10-12 0v5l-2 2h16l-2-2zM10 21a2 2 0 004 0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 12l9-9 9 9M5 10v10h14V10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3 10h18M8 3v4M16 3v4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
@@ -1160,9 +1200,9 @@ body[data-view="sleep"] .topbar{background:rgba(255,255,255,.88);backdrop-filter
     <div class="home-date" id="home-date" style="display:none">—</div>
     <div class="dual" id="dual-summary"><div class="loading">Загрузка... / Loading...</div></div>
     <div class="nanny-only">
-      <button class="wbar wb-dev" onclick="goView('dev')">
-        <div class="wb-ic"><svg class="icn icn-lg"><use href="#i-baby"/></svg></div>
-        <div class="wb-tx"><b>Development · Развитие</b><small id="dev-home-hint">Games &amp; exercises · Игры и упражнения</small></div>
+      <button class="wbar wb-temp" onclick="goView('temp')">
+        <div class="wb-ic"><svg class="icn icn-lg"><use href="#i-temp"/></svg></div>
+        <div class="wb-tx"><b>Temperature</b><small>Температура</small></div>
         <div class="wb-ar"><svg class="icn icn-sm"><use href="#i-arr"/></svg></div>
       </button>
       <button class="wbar wb-sleep" onclick="goView('sleep')">
@@ -1196,6 +1236,11 @@ body[data-view="sleep"] .topbar{background:rgba(255,255,255,.88);backdrop-filter
           <div class="tm-lb">Weight</div><div class="tm-sub">Вес</div>
         </button>
       </div>
+      <button class="wbar wb-dev" onclick="goView('dev')">
+        <div class="wb-ic"><svg class="icn icn-lg"><use href="#i-baby"/></svg></div>
+        <div class="wb-tx"><b>Development · Развитие</b><small id="dev-home-hint">Games &amp; exercises · Игры и упражнения</small></div>
+        <div class="wb-ar"><svg class="icn icn-sm"><use href="#i-arr"/></svg></div>
+      </button>
       <button class="wbar wb-eod" onclick="goView('eod')">
         <div class="wb-ic"><svg class="icn icn-lg"><use href="#i-moon"/></svg></div>
         <div class="wb-tx"><b>Daily summary</b><small>Итог дня</small></div>
@@ -1372,6 +1417,56 @@ body[data-view="sleep"] .topbar{background:rgba(255,255,255,.88);backdrop-filter
       <div class="card">
         <div class="bi"><span class="bi-ru">Weight log</span><span class="bi-en">/ История веса</span></div>
         <div id="we-list"><div class="loading">Загрузка / Loading...</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ ТЕМПЕРАТУРА / TEMPERATURE ═══ -->
+  <section class="tab-pane" data-view="temp" id="pane-temp">
+    <button class="back-btn" onclick="goHome()">← Back / Назад</button>
+    <div id="temp-childpick"></div>
+    <div id="temp-form" style="display:none">
+      <div class="cur-child" id="temp-cur"></div>
+
+      <!-- step 1: one tap on a ready number -->
+      <div id="te-step-quick">
+        <div class="card">
+          <div class="bi"><span class="bi-ru">Tap temperature</span><span class="bi-en">/ Нажмите температуру</span></div>
+          <div id="te-quick"></div>
+          <button class="btn-secondary" onclick="pickTemp(null)">Other number / Другое число</button>
+        </div>
+      </div>
+
+      <!-- step 2: exact number, medicine, time -->
+      <div id="te-step-detail" style="display:none">
+        <div class="card">
+          <div class="temp-step">
+            <button onclick="stepTemp(-1)" aria-label="minus 0.1">−</button>
+            <input type="text" inputmode="decimal" id="te-val" placeholder="36.6" maxlength="5" autocomplete="off" aria-label="Temperature / Температура" oninput="renderTempVerdict()">
+            <button onclick="stepTemp(1)" aria-label="plus 0.1">+</button>
+          </div>
+          <div class="temp-verdict" id="te-verdict"></div>
+        </div>
+        <div class="card" id="te-med-card"></div>
+        <div class="card">
+          <div class="te-when">
+            <div><span id="te-when-main"></span><small id="te-when-sub"></small></div>
+            <button onclick="toggleTempMore()">Change / Изменить</button>
+          </div>
+          <div id="te-more" style="display:none;margin-top:10px">
+            <div class="weight-when">
+              <input type="date" id="te-date" class="edit-mini-inp" onchange="teForm.timeTouched=true;renderTempWhen()">
+              <input type="time" id="te-time" class="edit-mini-inp" onchange="teForm.timeTouched=true;renderTempWhen()">
+            </div>
+            <div class="chips temp-methods" id="te-methods" style="margin-top:10px"></div>
+          </div>
+          <textarea class="note-inp" id="te-note" rows="1" placeholder="Note / Заметка" style="margin-top:10px"></textarea>
+        </div>
+      </div>
+
+      <div class="card today-list-card">
+        <div class="bi"><span class="bi-ru">Last 7 days / 7 дней</span><span class="bi-en">· tap row to edit</span></div>
+        <div id="temp-list" class="today-list"></div>
       </div>
     </div>
   </section>
@@ -1651,6 +1746,7 @@ const T_WEIGHT  = 'weight_entries';
 const T_SOLIDS  = 'feeding_entries';
 const T_WATER   = 'water_entries';
 const T_SLEEP   = 'sleep_entries';
+const T_TEMP    = 'temperature_entries';   // supabase-temperature.sql
 
 const { createClient } = supabase;
 const db = createClient(SUPABASE_URL, SUPABASE_KEY);
@@ -1669,7 +1765,7 @@ let profilePeriod = 7;
 let exportPeriod = 7;
 
 // input screens that require a child-selection step
-const CHILD_VIEWS = ['feeding','water','stool','solids','meds','weight','sleep','eod'];
+const CHILD_VIEWS = ['feeding','water','stool','solids','meds','weight','temp','sleep','eod'];
 // water form
 let wSel = { ml:0, editId:null };
 
@@ -2016,6 +2112,7 @@ window.chooseChild = function(c, v){
   if (v==='water')   { resetWaterForm();   renderDayPicker('water'); }
   if (v==='stool')   { resetStoolOnlyForm(); renderDayPicker('stool'); }
   if (v==='weight'){ resetWeightForm(); renderWeightList(); }
+  if (v==='temp')    resetTempForm();
   if (v==='meds')    renderMeds();
   if (v==='sleep'){  resetSleepForm(); renderSleepList(); renderDayPicker('sleep'); }
   if (v==='eod')     openEod();
@@ -2044,11 +2141,12 @@ function updateSaveBar(){
   const w = document.querySelector('.save-wrap');
   const sb = document.getElementById('save-btn');
   // feeding uses inline buttons (start/stop/add manual) — no sticky bar
-  const show = mode==='nanny' && viewStep==='form' && ['solids','water','stool','weight'].includes(view);
+  const show = mode==='nanny' && viewStep==='form' && (['solids','water','stool','weight'].includes(view) || (view==='temp' && teForm.step==='detail'));
   w.style.display = show ? 'block' : 'none';
   const editing =
     (view==='water' && wSel.editId)  ||
-    (view==='stool' && soForm.editId);
+    (view==='stool' && soForm.editId) ||
+    (view==='temp'  && teForm.editId);
   if (editing){
     sb.textContent = '✓ Update / Обновить';
     return;
@@ -2057,6 +2155,7 @@ function updateSaveBar(){
   else if (view==='water')   sb.textContent = 'Save water · 💾 Сохранить питьё';
   else if (view==='stool')   sb.textContent = 'Save stool · 💩 Записать стул';
   else if (view==='weight')  sb.textContent = 'Save weight · ⚖️ Сохранить вес';
+  else if (view==='temp')    sb.textContent = 'Save temperature · 🌡 Сохранить';
 }
 
 // ═══════════════════════════════════════════════════════════════
@@ -2417,6 +2516,7 @@ async function onSave(){
   else if (view==='water') await saveWater();
   else if (view==='stool') await saveStoolOnly();
   else if (view==='weight') await saveWeight();
+  else if (view==='temp') await saveTemp();
 }
 
 async function saveFeeding(){
@@ -2828,6 +2928,255 @@ async function saveWeight(){
 }
 
 // ═══════════════════════════════════════════════════════════════
+// TEMPERATURE / ТЕМПЕРАТУРА
+// ═══════════════════════════════════════════════════════════════
+const TEMP_METHODS = [
+  {k:'armpit',   en:'Armpit',   ru:'Подмышка'},
+  {k:'ear',      en:'Ear',      ru:'Ухо'},
+  {k:'forehead', en:'Forehead', ru:'Лоб'},
+  {k:'rectal',   en:'Rectal',   ru:'Ректально'},
+];
+// fever medicines for the nannies; doses set by the parents (Nurofen 5 ml confirmed by the doctor, 29.12.2026)
+const TEMP_MEDS = [
+  {k:'nurofen',     en:'Nurofen',     ru:'Нурофен',     form:'syrup / сироп',        dose:'5 ml',  doseRu:'5 мл'},
+  {k:'paracetamol', en:'Paracetamol', ru:'Парацетамол', form:'syrup / сироп',        dose:'6 ml',  doseRu:'6 мл'},
+  {k:'cefekon',     en:'Cefekon D',   ru:'Цефекон Д',   form:'suppository / свечка', dose:'1 pc',  doseRu:'1 свечка'},
+];
+const TEMP_QUICK = [
+  ['Normal · Норма',              [36.4,36.6,36.8,36.9]],
+  ['Above normal · Выше нормы',   [37.0,37.2,37.5,37.8]],
+  ['High · Высокая',              [38.0,38.5,39.0,39.5]],
+];
+// med: null = not answered, 'none' = not given, or TEMP_MEDS key
+function blankTempForm(){ return { step:'quick', method:'armpit', editId:null, med:null, medOpen:false, timeTouched:false }; }
+let teForm = blankTempForm();
+let teLastDose = null;
+
+// '38,2' | '38.2' | '382' → 38.2 ; anything outside 34–43 → null
+function parseTemp(raw){
+  const t = String(raw||'').trim().replace(',','.');
+  if (!/^\d{2,3}(\.\d?)?$/.test(t)) return null;
+  let v = parseFloat(t);
+  if (/^\d{3}$/.test(t)) v = v/10;
+  return v>=34 && v<=43 ? Math.round(v*10)/10 : null;
+}
+function fmtTemp(v){ return Number(v).toFixed(1); }
+function tempLevel(v){ return v>=38 ? 'high' : v>=37 ? 'warm' : v<35.5 ? 'low' : 'ok'; }
+const TEMP_TEXT = {
+  ok:   ['Normal', 'Норма'],
+  warm: ['Above normal', 'Выше нормы'],
+  high: ['High — give medicine, tell parents', 'Высокая — дайте лекарство, сообщите родителям'],
+  low:  ['Low — measure again', 'Низкая — измерьте ещё раз'],
+};
+function tempBadge(v){ return `<span class="temp-num tv-${tempLevel(Number(v))}">${fmtTemp(v)} °C</span>`; }
+function tempMethodLbl(k){ const m = TEMP_METHODS.find(x=>x.k===k); return m ? `${m.en} / ${m.ru}` : ''; }
+
+function renderTempVerdict(){
+  const raw = document.getElementById('te-val').value;
+  const box = document.getElementById('te-verdict');
+  const v = parseTemp(raw);
+  renderTempMed();
+  if (v===null){
+    const digits = raw.replace(/\D/g,'').length;
+    box.className = 'temp-verdict tv-warm';
+    box.innerHTML = digits>=3 ? 'Check the number<small>Проверьте число: от 34 до 43</small>' : '';
+    return;
+  }
+  const [en,ru] = TEMP_TEXT[tempLevel(v)];
+  box.className = 'temp-verdict tv-'+tempLevel(v);
+  box.innerHTML = `${en}<small>${ru}</small>`;
+}
+window.stepTemp = function(dir){
+  const inp = document.getElementById('te-val');
+  const cur = parseTemp(inp.value);
+  // first tap on an empty field starts from 36.6
+  const next = cur===null ? 36.6 : Math.min(43, Math.max(34, Math.round(cur*10 + dir)/10));
+  inp.value = fmtTemp(next);
+  renderTempVerdict();
+};
+function renderTempMethods(){
+  const root = document.getElementById('te-methods');
+  root.innerHTML = '';
+  TEMP_METHODS.forEach(m => {
+    const c = document.createElement('span');
+    c.className = 'chip'+(teForm.method===m.k?' on':'');
+    c.innerHTML = `<span class="cru">${m.en}</span><span class="cen">${m.ru}</span>`;
+    c.onclick = () => { teForm.method = m.k; renderTempMethods(); renderTempWhen(); };
+    root.appendChild(c);
+  });
+}
+function renderTempQuick(){
+  document.getElementById('te-quick').innerHTML = TEMP_QUICK.map(([lbl,vals]) =>
+    `<div class="tq-cap">${lbl}</div><div class="tq-grid">${vals.map(v =>
+      `<button class="tv-${tempLevel(v)}" onclick="pickTemp(${v})">${fmtTemp(v)}</button>`).join('')}</div>`).join('');
+}
+function renderTempStep(){
+  document.getElementById('te-step-quick').style.display  = teForm.step==='quick'  ? '' : 'none';
+  document.getElementById('te-step-detail').style.display = teForm.step==='detail' ? '' : 'none';
+  updateSaveBar();
+}
+function renderTempWhen(){
+  const d = document.getElementById('te-date').value, t = document.getElementById('te-time').value;
+  const day = d===todayISO() ? ['Today','Сегодня'] : d===yesterdayISO() ? ['Yesterday','Вчера'] : [d,d];
+  const m = TEMP_METHODS.find(x=>x.k===teForm.method);
+  document.getElementById('te-when-main').textContent = `${day[0]} ${t}${m?' · '+m.en:''}`;
+  document.getElementById('te-when-sub').textContent  = `${day[1]} ${t}${m?' · '+m.ru:''}`;
+}
+window.toggleTempMore = function(){
+  const e = document.getElementById('te-more');
+  e.style.display = e.style.display==='none' ? '' : 'none';
+};
+window.pickTemp = function(v){
+  teForm.step = 'detail';
+  document.getElementById('te-val').value = v===null ? '' : fmtTemp(v);
+  // the form may have been open for a while: take the time of the tap
+  if (!teForm.timeTouched){
+    document.getElementById('te-date').value = todayISO();
+    document.getElementById('te-time').value = nowHHMM();
+  }
+  renderTempWhen(); renderTempVerdict(); renderTempStep();
+  window.scrollTo(0,0);
+  if (v===null) document.getElementById('te-val').focus();
+};
+function tempMedLbl(e){
+  const m = TEMP_MEDS.find(x=>x.k===e.medicine);
+  return m ? `${m.en} / ${m.ru} · ${e.med_dose||''} · ${tsHHMM(e.med_at)}` : '';
+}
+// medicine block: always open from 38.0, below that behind a button
+function renderTempMed(){
+  const root = document.getElementById('te-med-card');
+  const v = parseTemp(document.getElementById('te-val').value);
+  const need = v!==null && v>=38;
+  if (!need && !teForm.medOpen && !TEMP_MEDS.some(m=>m.k===teForm.med)){
+    root.innerHTML = `<button class="btn-secondary" style="margin-top:0" onclick="teForm.medOpen=true;renderTempMed()">💊 Medicine given? / Дали лекарство?</button>`;
+    return;
+  }
+  const prev = document.getElementById('te-med-time');
+  const time = teForm.medTime || (prev ? prev.value : '') || nowHHMM();
+  let lastH = '';
+  if (teLastDose){
+    const min = Math.max(0, Math.round((Date.now()-new Date(teLastDose.med_at))/60000));
+    lastH = `<div class="tm-last">Last dose / Прошлая доза:<br>${escH(tempMedLbl(teLastDose))} · ${fmtDur(min)} ago / назад</div>`;
+  }
+  root.innerHTML = `<div class="bi"><span class="bi-ru">Medicine given</span><span class="bi-en">/ Какое лекарство дали</span></div>
+    ${lastH}
+    ${TEMP_MEDS.map(m => `<button class="tm-btn${teForm.med===m.k?' on':''}" onclick="pickTempMed('${m.k}')">
+      <span class="tm-c">${teForm.med===m.k?'✓':''}</span><span><b>${m.en}</b><small>${m.ru} · ${m.form}</small></span><span class="tm-dose">${m.dose}</span></button>`).join('')}
+    <button class="tm-btn${teForm.med==='none'?' on':''}" onclick="pickTempMed('none')">
+      <span class="tm-c">${teForm.med==='none'?'✓':''}</span><span><b>Not given</b><small>Не давали</small></span></button>
+    ${TEMP_MEDS.some(m=>m.k===teForm.med) ? `<div class="tm-time"><span>Time given / Когда дали</span>
+      <input type="time" class="edit-mini-inp" id="te-med-time" value="${time}" onchange="teForm.medTime=this.value"></div>` : ''}
+    <div class="tm-warn">Cefekon D = paracetamol. Do not give both.<br>Цефекон Д — тоже парацетамол. Вместе не давать.</div>`;
+}
+window.pickTempMed = function(k){
+  if (!TEMP_MEDS.some(m=>m.k===teForm.med)) teForm.medTime = nowHHMM();
+  teForm.med = k;
+  renderTempMed();
+};
+// date + 'HH:MM' of the dose; a dose just after midnight belongs to the next day
+function tempMedAt(date, time, medTime){
+  const min = t => parseInt(t.slice(0,2),10)*60 + parseInt(t.slice(3,5),10);
+  const d = new Date(date+'T'+medTime);
+  if (min(time)-min(medTime) > 720) d.setDate(d.getDate()+1);
+  if (min(medTime)-min(time) > 720) d.setDate(d.getDate()-1);
+  return d;
+}
+async function loadTempLastDose(){
+  const forChild = child, forEdit = teForm.editId;
+  teLastDose = null;
+  const { data } = await db.from(T_TEMP).select('*').eq('child',forChild)
+    .gte('med_at', new Date(Date.now()-86400000).toISOString()).order('med_at',{ascending:false});
+  if (forChild!==child || forEdit!==teForm.editId) return;
+  teLastDose = (data||[]).find(e=>e.id!==forEdit) || null;
+  renderTempMed();
+}
+function resetTempForm(){
+  teForm = blankTempForm();
+  document.getElementById('te-val').value  = '';
+  document.getElementById('te-note').value = '';
+  document.getElementById('te-date').value = todayISO();
+  document.getElementById('te-time').value = nowHHMM();
+  document.getElementById('te-more').style.display = 'none';
+  renderTempQuick(); renderTempStep(); renderTempMethods(); renderTempWhen(); renderTempVerdict();
+  renderTempList(); loadTempLastDose();
+}
+async function renderTempList(){
+  const root = document.getElementById('temp-list'); if (!root) return;
+  const forChild = child;
+  const from = new Date(); from.setDate(from.getDate()-6);
+  const { data, error } = await db.from(T_TEMP).select('*').eq('child',forChild)
+    .gte('date',dateISO(from)).order('date',{ascending:false}).order('time',{ascending:false});
+  if (forChild!==child) return;   // child switched while loading
+  if (error){ root.innerHTML = '<div class="tl-empty">Could not load / Не удалось загрузить</div>'; console.error(error); return; }
+  if (!data.length){ root.innerHTML = '<div class="tl-empty">No entries yet / Записей нет</div>'; return; }
+  const yest = yesterdayISO();
+  const groups = {};
+  data.forEach(r => { (groups[r.date] = groups[r.date] || []).push(r); });
+  root.innerHTML = Object.keys(groups).sort((a,b)=>b.localeCompare(a)).map(d => `
+    <div class="day-grp"><div class="day-grp-hdr">${d===todayISO()?'Today / Сегодня':d===yest?'Yesterday / Вчера':escH(d)}</div>
+      ${groups[d].map(r => `<div class="tl-row ${teForm.editId===r.id?'editing':''}">
+        <div class="tl-time">${escH(String(r.time||'').slice(0,5))}</div>
+        <div class="tl-body" onclick="loadTempForEdit(${r.id})">${tempBadge(r.temp_c)} ${escH(tempMethodLbl(r.method))}${r.medicine?'<br>💊 '+escH(tempMedLbl(r)):''}${r.note?'<br>'+escH(r.note):''}</div>
+        <button class="tl-del" onclick="delTemp(${r.id})" aria-label="delete">×</button>
+      </div>`).join('')}</div>`).join('');
+}
+window.loadTempForEdit = async function(id){
+  const { data } = await db.from(T_TEMP).select('*').eq('id', id).limit(1);
+  if (!data || !data.length) return;
+  const e = data[0];
+  teForm = { ...blankTempForm(), step:'detail', method:e.method||'armpit', editId:id, timeTouched:true,
+    med: e.medicine || (Number(e.temp_c)>=38 ? 'none' : null), medTime: e.med_at ? tsHHMM(e.med_at) : null,
+    savedMed: e.medicine, savedDose: e.med_dose };
+  document.getElementById('te-val').value  = fmtTemp(e.temp_c);
+  document.getElementById('te-note').value = e.note||'';
+  document.getElementById('te-date').value = e.date;
+  document.getElementById('te-time').value = String(e.time||'').slice(0,5);
+  renderTempStep(); renderTempMethods(); renderTempWhen(); renderTempVerdict();
+  renderTempList(); loadTempLastDose();
+  window.scrollTo({top:0, behavior:'smooth'});
+};
+window.delTemp = async function(id){
+  if (!confirm('Delete entry? / Удалить запись?')) return;
+  const { error } = await db.from(T_TEMP).delete().eq('id', id);
+  if (error){ showToast('Error: / Ошибка '+error.message); return; }
+  showToast('Deleted / Удалено');
+  if (teForm.editId===id) resetTempForm(); else renderTempList();
+};
+async function saveTemp(){
+  const v = parseTemp(document.getElementById('te-val').value);
+  const date = document.getElementById('te-date').value;
+  const time = document.getElementById('te-time').value;
+  if (v===null){ showToast('Enter temperature 34–43 / Введите температуру'); return; }
+  if (!date || !time){ showToast('Fill date & time / Укажите дату и время'); return; }
+  if (new Date(date+'T'+time) > new Date(Date.now()+60000)){ showToast('Time is in the future / Время ещё не наступило'); return; }
+  const med = TEMP_MEDS.find(m=>m.k===teForm.med);
+  if (v>=38 && !teForm.med){ showToast('Medicine: choose or "Not given" / Отметьте лекарство'); return; }
+  let medAt = null;
+  if (med){
+    const mt = document.getElementById('te-med-time').value;
+    if (!mt){ showToast('Time given? / Когда дали лекарство?'); return; }
+    medAt = tempMedAt(date, time, mt);
+    if (medAt > new Date(Date.now()+60000)){ showToast('Medicine time is in the future / Время лекарства ещё не наступило'); return; }
+  }
+  const btn = document.getElementById('save-btn');
+  btn.disabled = true; btn.textContent = 'Saving... / Сохранение...';
+  // editing keeps the dose as it was recorded
+  const fields = { child, date, time, temp_c:v, method:teForm.method,
+    medicine: med?med.k:null, med_dose: !med ? null : (med.k===teForm.savedMed ? teForm.savedDose : med.dose), med_at: medAt?medAt.toISOString():null, note:document.getElementById('te-note').value.trim() };
+  const { error } = teForm.editId
+    ? await db.from(T_TEMP).update(fields).eq('id', teForm.editId)
+    : await db.from(T_TEMP).insert([{ id:newId(), ...fields }]);
+  btn.disabled = false;
+  if (error){
+    showToast('NOT saved / НЕ сохранено: '+error.message); console.error(error);
+    updateSaveBar();
+    return;   // keep the form so nothing has to be retyped
+  }
+  showToast(v>=38 ? 'Saved ✓ Tell parents / Сохранено. Сообщите родителям' : 'Saved ✓ / Сохранено ✓');
+  resetTempForm();
+}
+
+// ═══════════════════════════════════════════════════════════════
 // SLEEP / СОН
 // ═══════════════════════════════════════════════════════════════
 async function getOpenSleep(){
@@ -3119,13 +3468,14 @@ async function renderHome(){
   const day = homeDate;
   // sleep needs ±1 day window: cross-midnight intervals bucket to wake-day
   const dayPrev = (()=>{ const d=new Date(day+'T12:00:00'); d.setDate(d.getDate()-1); return dateISO(d); })();
-  const [feeds, water, solids, meds, sleep, weights] = await Promise.all([
+  const [feeds, water, solids, meds, sleep, weights, temps] = await Promise.all([
     db.from(T_FORMULA).select('*').eq('date',day),
     db.from(T_WATER  ).select('*').eq('date',day),
     db.from(T_SOLIDS ).select('*').eq('date',day),
     db.from(T_MEDS   ).select('*').eq('date',day),
     db.from(T_SLEEP  ).select('*').gte('date',dayPrev).lte('date',day),
     db.from(T_WEIGHT ).select('*').lte('date',day).order('date',{ascending:false}).order('time',{ascending:false}),
+    db.from(T_TEMP   ).select('*').eq('date',day).order('time',{ascending:false}),
   ]);
   const F=feeds.data||[], WA=water.data||[], S=solids.data||[], M=meds.data||[];
   // bucket sleep by wake-day rule
@@ -3159,6 +3509,14 @@ async function renderHome(){
     return {fCount:feedings.length, totalMl, wMl, lastSolid, poo, given, totalExp, slCount:sl.length, totalMin, last, lastWeight};
   };
   const D = { lev: col('lev'), mark: col('mark') };
+  // last temperature of the shown day; nothing is drawn on days without measurements
+  const tempLine = c => {
+    const t = (temps.data||[]).find(e=>e.child===c);
+    if (!t) return '';
+    const g = (temps.data||[]).filter(e=>e.child===c && e.med_at).sort((a,b)=>new Date(b.med_at)-new Date(a.med_at))[0];
+    const m = g && TEMP_MEDS.find(x=>x.k===g.medicine);
+    return `<div class="dm-temp">🌡 ${tempBadge(t.temp_c)} · ${escH(String(t.time).slice(0,5))}${m?`<div class="dm-med">💊 ${m.en} ${escH(g.med_dose)} · ${tsHHMM(g.med_at)}</div>`:''}</div>`;
+  };
 
   const cFeed  = d => d.fCount ? `${d.fCount} ${d.fCount===1?'time':'times'}<small>${d.totalMl} ml</small>` : '—';
   const cWater = d => d.wMl ? `${d.wMl} ml` : '—';
@@ -3225,6 +3583,7 @@ async function renderHome(){
         <div class="dm-stat f-meds"><div class="stat-ico"><svg viewBox="0 0 24 24"><use href="#i-pill"/></svg></div><div class="vv">${medShort(d)}</div><div class="ll">Meds · Лек.</div></div>
       </div>
       ${weightLine(d)}
+      ${tempLine(k)}
     </div>`;
   root.className = 'dual-modern';
   root.innerHTML = `
@@ -3369,13 +3728,14 @@ async function renderHistoryByDay(root){
       </button>`;
     }).join('')}</div>`;
 
-    const [feeds, meds, solids, summaries, weights, water, sleep] = await Promise.all([
+    const [feeds, meds, solids, summaries, weights, water, temps, sleep] = await Promise.all([
       db.from(T_FORMULA).select('*').eq('child',child).eq('date',historyDate),
       db.from(T_MEDS   ).select('*').eq('child',child).eq('date',historyDate),
       db.from(T_SOLIDS ).select('*').eq('child',child).eq('date',historyDate),
       db.from(T_SUMMARY).select('*').eq('child',child).eq('date',historyDate),
       db.from(T_WEIGHT ).select('*').eq('child',child).eq('date',historyDate),
       db.from(T_WATER  ).select('*').eq('child',child).eq('date',historyDate),
+      db.from(T_TEMP   ).select('*').eq('child',child).eq('date',historyDate),
       db.from(T_SLEEP  ).select('*').eq('child',child)
         .gte('date', (()=>{const d=new Date(historyDate+'T12:00:00'); d.setDate(d.getDate()-1); return dateISO(d);})())
         .lte('date', historyDate),
@@ -3389,6 +3749,7 @@ async function renderHistoryByDay(root){
       if (sleepBucketDate(e) === historyDate) events.push({kind:'sleep', time:tsHHMM(e.start_time)||'00:00', e});
     });
     (weights.data||[]).forEach(e => events.push({kind:'weight',  time:e.time||'00:00', e}));
+    (temps.data||[]).forEach(e => events.push({kind:'temp', time:e.time||'00:00', e}));
     (summaries.data||[]).forEach(e => events.push({kind:'summary', time:'23:59', e}));
     const bodyHtml = events.length
       ? renderEventsGrouped(events)
@@ -3403,13 +3764,14 @@ async function renderHistoryByDay(root){
   const startISO = dateISO(startDate);
   const endISO = todayISO();
   const sleepStart = (()=>{const d=new Date(startISO+'T12:00:00'); d.setDate(d.getDate()-1); return dateISO(d);})();
-  const [feeds, meds, solids, summaries, weights, water, sleep] = await Promise.all([
+  const [feeds, meds, solids, summaries, weights, water, temps, sleep] = await Promise.all([
     db.from(T_FORMULA).select('*').eq('child',child).gte('date',startISO).lte('date',endISO),
     db.from(T_MEDS   ).select('*').eq('child',child).gte('date',startISO).lte('date',endISO),
     db.from(T_SOLIDS ).select('*').eq('child',child).gte('date',startISO).lte('date',endISO),
     db.from(T_SUMMARY).select('*').eq('child',child).gte('date',startISO).lte('date',endISO),
     db.from(T_WEIGHT ).select('*').eq('child',child).gte('date',startISO).lte('date',endISO),
     db.from(T_WATER  ).select('*').eq('child',child).gte('date',startISO).lte('date',endISO),
+    db.from(T_TEMP   ).select('*').eq('child',child).gte('date',startISO).lte('date',endISO),
     db.from(T_SLEEP  ).select('*').eq('child',child).gte('date',sleepStart).lte('date',endISO),
   ]);
   const allEvents = [];
@@ -3424,6 +3786,7 @@ async function renderHistoryByDay(root){
     }
   });
   (weights.data||[]).forEach(e => allEvents.push({kind:'weight',  date:e.date, time:e.time||'00:00', e}));
+  (temps.data||[]).forEach(e => allEvents.push({kind:'temp', date:e.date, time:e.time||'00:00', e}));
   (summaries.data||[]).forEach(e => allEvents.push({kind:'summary', date:e.date, time:'23:59', e}));
 
   const byDate = {};
@@ -3490,12 +3853,13 @@ window.exportPDF = async function(){
   const startISO = dateISO(start);
   const endISO = todayISO();
   showToast('Preparing... / Готовлю PDF...');
-  const [F,M,S,DS,WA,SL] = await Promise.all([
+  const [F,M,S,DS,WA,TE,SL] = await Promise.all([
     db.from(T_FORMULA).select('*').eq('child',child).gte('date',startISO).lte('date',endISO),
     db.from(T_MEDS   ).select('*').eq('child',child).gte('date',startISO).lte('date',endISO),
     db.from(T_SOLIDS ).select('*').eq('child',child).gte('date',startISO).lte('date',endISO),
     db.from(T_SUMMARY).select('*').eq('child',child).gte('date',startISO).lte('date',endISO),
     db.from(T_WATER  ).select('*').eq('child',child).gte('date',startISO).lte('date',endISO),
+    db.from(T_TEMP   ).select('*').eq('child',child).gte('date',startISO).lte('date',endISO),
     db.from(T_SLEEP  ).select('*').eq('child',child).gte('date',startISO).lte('date',endISO),
   ]);
   const ev = [];
@@ -3503,6 +3867,7 @@ window.exportPDF = async function(){
   (WA.data||[]).forEach(e=>ev.push({date:e.date,time:e.time||'00:00',txt:`💧 ${e.time||''} — ${e.ml||0} мл${e.note?' · '+e.note:''}`}));
   (S.data||[]).forEach(e=>{ const ac=ACCS.find(x=>x.k===e.accept); ev.push({date:e.date,time:e.time||'00:00',txt:`🥦 ${e.time||''} — ${e.product||''}${ac?' ('+ac.ru+')':''}${e.is_new?' ★new':''}${e.note?' · '+e.note:''}`}); });
   (M.data||[]).forEach(e=>{ const m=(MED_SCHEDULE.morning.concat(MED_SCHEDULE.afternoon,MED_SCHEDULE.evening)).find(x=>x.k===e.medication); ev.push({date:e.date,time:e.given_at||'00:00',txt:`💊 ${e.given_at||''} — ${m?m.ru:e.medication} (${DOSE_TIME_LBL[e.dose_time]?.ru||e.dose_time})`}); });
+  (TE.data||[]).forEach(e=>{ const m=TEMP_METHODS.find(x=>x.k===e.method), g=TEMP_MEDS.find(x=>x.k===e.medicine); ev.push({date:e.date,time:e.time||'00:00',txt:`🌡 ${e.time||''} — ${fmtTemp(e.temp_c)} °C${m?' ('+m.ru+')':''}${g?` · 💊 ${g.ru} ${g.doseRu} в ${tsHHMM(e.med_at)}`:''}${e.note?' · '+e.note:''}`}); });
   // bucket sleeps by wake-day (so a 26→27 sleep shows under May 27)
   (SL.data||[]).forEach(e=>ev.push({date:sleepBucketDate(e),time:tsHHMM(e.start_time)||'00:00',txt:`😴 ${tsHHMM(e.start_time)}${e.end_time?'–'+tsHHMM(e.end_time)+' ('+fmtDur(sleepDurMin(e))+')':' (спит)'}${e.note?' · '+e.note:''}`}));
   (DS.data||[]).forEach(e=>{ const mo=MOODS.find(x=>x.k===e.mood), sp=SLEEPS.find(x=>x.k===e.sleep); ev.push({date:e.date,time:'23:59',txt:`🌙 Итог: ${mo?mo.ru:''} ${sp?sp.ru:''}${e.concerns?' · ⚠️ '+e.concerns:''}${e.nanny_note?' · 💬 '+e.nanny_note:''}`}); });
@@ -3643,6 +4008,17 @@ function renderTimelineEntry(ev){
       title = `${e.weight_kg} кг / kg`;
       break;
     }
+    case 'temp':{
+      kindLbl = 'Temperature / 🌡 Температура';
+      iconClass = 'k-temp';
+      iconHtml = `<svg viewBox="0 0 24 24"><use href="#i-temp"/></svg>`;
+      title = `${fmtTemp(e.temp_c)} °C`;
+      sub = tempMethodLbl(e.method);
+      if (e.medicine) noteH = `<div class="te-note">💊 ${escH(tempMedLbl(e))}</div>`;
+      const lv = tempLevel(Number(e.temp_c));
+      if (lv!=='ok') pills += `<span class="pill tv-${lv}">${{warm:'Above normal / Выше нормы', high:'High / Высокая', low:'Low / Низкая'}[lv]}</span>`;
+      break;
+    }
     case 'summary':{
       kindLbl = 'Daily summary / 🌙 Итог дня';
       iconClass = 'k-summary';
@@ -3658,7 +4034,7 @@ function renderTimelineEntry(ev){
       break;
     }
   }
-  if (e.note)       noteH  = `<div class="te-note">✏️ ${escH(e.note)}</div>`;
+  if (e.note)       noteH += `<div class="te-note">✏️ ${escH(e.note)}</div>`;
   if (e.voice_note) voiceH = `<div class="te-voice">🎤 ${escH(e.voice_note)}</div>`;
   if (e.nanny_note) noteH += `<div class="te-note">💬 ${escH(e.nanny_note)}</div>`;
   if (e.photo_urls && e.photo_urls.length){
@@ -3702,13 +4078,19 @@ window.openPhoto = function(url){
   if (w) w.document.write(`<title>Photo</title><body style="margin:0;background:#000;display:flex;align-items:center;justify-content:center;min-height:100vh"><img src="${url}" style="max-width:100%;max-height:100vh"></body>`);
 };
 
-window.openEdit = function(kind, id){ expandedEdit = kind+':'+id; editBuf = {}; renderHistory(); };
+window.openEdit = function(kind, id){
+  if (kind==='temp'){          // same form as for a new entry
+    const c = child;
+    goView('temp'); chooseChild(c,'temp'); loadTempForEdit(id);
+    return;
+  }
+  expandedEdit = kind+':'+id; editBuf = {}; renderHistory(); };
 window.cancelEdit = function(){ expandedEdit = null; editBuf = {}; renderHistory(); };
 
 window.delEntry = async function(kind, id){
   if (!confirm('Delete entry? / Удалить запись?')) return;
   const t = kind==='formula'?T_FORMULA : kind==='med'?T_MEDS : kind==='solids'?T_SOLIDS
-          : kind==='weight'?T_WEIGHT : kind==='water'?T_WATER : kind==='sleep'?T_SLEEP : T_SUMMARY;
+          : kind==='weight'?T_WEIGHT : kind==='water'?T_WATER : kind==='sleep'?T_SLEEP : kind==='temp'?T_TEMP : T_SUMMARY;
   await db.from(t).delete().eq('id', id);
   expandedEdit = null;
   renderHistory();
@@ -4496,6 +4878,12 @@ function subscribeRealtime(){
     });
   });
   ch.subscribe();
+  // separate channel: if the temperature table is missing, the main one keeps working
+  db.channel('temp-changes').on('postgres_changes', { event:'*', schema:'public', table:T_TEMP }, () => {
+    if (view==='home') renderHome();
+    else if (view==='temp' && viewStep==='form') renderTempList();
+    else if (view==='history') renderHistory();
+  }).subscribe();
 }
 
 // ═══════════════════════════════════════════════════════════════

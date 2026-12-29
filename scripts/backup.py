@@ -34,6 +34,7 @@ TABLES = [
 OPTIONAL = [
     "lab_results",   # supabase-labs.sql
     "dev_entries",   # supabase-dev.sql
+    "temperature_entries",   # supabase-temperature.sql
 ]
 
 class Missing(Exception):
